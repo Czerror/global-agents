@@ -1,10 +1,21 @@
 # global-agents
 
-一份中文全局指令模板和三项可选技能，供 AI 编码代理使用。**无需部署知识库**。克隆仓库或下载压缩包不会修改宿主配置。
+两版中文全局指令模板和三项可选技能，供 AI 编码代理使用。**无需部署知识库**。克隆仓库或下载压缩包不会修改宿主配置。
+
+## 选择全局指令
+
+同一宿主只部署一版。两个版本都能单独使用，也可以选装下列技能。
+
+| 版本 | 适用场景 |
+|---|---|
+| [默认版](instructions/AGENTS.md) | 直接约定授权、执行、验收和交付方式，无需填写称呼。 |
+| [扮演法版](instructions/AGENTS-扮演法.md) | 用自定义身份和偏好引导判断，按五套协议处理操作边界与交付。 |
+
+## 选择部署范围
 
 | 使用方式 | 部署内容 |
 |---|---|
-| 仅配置全局指令 | 按[全局指令模板](instructions/AGENTS.md)配置宿主，沿用现有技能和项目约定。 |
+| 仅配置全局指令 | 复制所选版本的正文并按环境裁剪，沿用现有技能和项目约定。 |
 | 仅安装技能 | 从下表选一项或多项，保留现有全局指令。 |
 | 两者一起部署 | 先安装选定的技能，再按实际可用的技能配置全局指令。 |
 
@@ -35,8 +46,8 @@ git clone --depth 1 https://github.com/Czerror/global-agents.git
 只核对所选内容的实际加载位置，执行对应步骤。更新已有配置前先备份，逐项合并差异，保留原有定制。
 
 1. **技能**　把 `skills/` 下选定的完整目录复制到宿主技能根目录。以 `ask-me` 为例，入口应为 `<技能根目录>/ask-me/SKILL.md`。保留各技能随附的 `agents/`、`references/`、脚本和许可。单独使用 `ask-me` 时，执行 Shell 和委派所需的配套技能若未安装，按项目现有约定处理。
-2. **全局指令**　同一宿主只维护一个全局入口。按[模板说明](instructions/AGENTS.md#使用)填写称呼和路径，按本机工具、平台和已安装技能裁剪。新建时只复制「可复制正文」代码块内的内容。已有指令时只合并需要的部分，避免重复章节。项目专属规则留在项目中。
-3. **知识库接入**　仅在配置指令且需要接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，核对库规范和交接链接。未接入时去掉模板中的库路径、模板链接和「本地知识库」一节，保留交接要求。
+2. **全局指令**　同一宿主只维护一个全局入口。按[默认版说明](instructions/AGENTS.md#使用)或[扮演法版说明](instructions/AGENTS-扮演法.md#使用)填写适用参数，并按本机工具、平台和已安装技能裁剪。新建时只复制「可复制正文」代码块内的内容。已有指令时只合并需要的部分，避免重复章节。项目专属规则留在项目中。
+3. **知识库接入**　仅在配置指令且需要接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，核对库规范和交接链接。未接入时按所选版本的「可选知识库」说明移除相关要求，保留交接和收尾。
 
 从旧版 `dev-workflow` 迁移时，技能目录和指令中的调用名需同步改为 `ask-me`。本次仅安装技能时，保留原指令，另行安排调用名迁移。
 
@@ -57,6 +68,6 @@ python -B -X utf8 skills/ask-me/scripts/selfcheck.py --root "<技能根目录>/a
 
 ## 来源与许可
 
-全局指令模板和三项技能迁自 [Czerror/ai-memory-template 的 6c410ee](https://github.com/Czerror/ai-memory-template/tree/6c410ee37f34b8092938cafb156efa9c26221c76)。[写作与翻译参考页](skills/ask-me/references/writing.md)等资料保留了上游来源。
+初版全局指令模板和三项技能迁自 [Czerror/ai-memory-template 的 6c410ee](https://github.com/Czerror/ai-memory-template/tree/6c410ee37f34b8092938cafb156efa9c26221c76)。[写作与翻译参考页](skills/ask-me/references/writing.md)等资料保留了上游来源。
 
 `ask-me` 随附的许可分别适用于对应的上游内容，复制时请一并保留。[DeepSeek](skills/ask-me/references/LICENSE-DeepSeek.txt) · [Matt Pocock](skills/ask-me/references/LICENSE-Matt-Pocock.txt) · [pstack](skills/ask-me/references/LICENSE-pstack.txt) · [skill-cleaner](skills/ask-me/scripts/LICENSE)
