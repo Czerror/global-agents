@@ -29,6 +29,6 @@
 
 先报结论，再列测量对象、数值、单位、次数和适用范围。判定快慢须给出瓶颈证据，否则该结论标为「无定论」。任一方调优不足、条件不可比、工作未完成、结果错误、正确性或计时范围无法核实时，也标为「无定论」，保留实测观察并说明缺口，不判定优劣。
 
-PR 正文列出关键结果，详细数据按全局「交付」和项目约定留存。
+PR 正文列关键结果，明细[按约留存](workspace.md#记录与交接)。
 
 本地适配版，依据 [pstack `benchmark-checklist`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/benchmark-checklist/SKILL.md) 编写。[MIT 许可](LICENSE-pstack.txt)
