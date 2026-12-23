@@ -1,13 +1,13 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)] [string] $TemporaryRoot,
     [Parameter(Mandatory)] [string] $TaskDirectory,
     [string] $LiteralPath = $TaskDirectory,
     [string[]] $Keep = @()
 )
 
 $ErrorActionPreference = 'Stop'
+$temporaryRoot = '<任务临时根>'
 
 function Assert-CleanupPath([string] $Value) {
     if ($Value -cmatch '^[A-Za-z]:\\$') { return }
@@ -44,11 +44,12 @@ function Get-CheckedEntry([string] $Value) {
     return $item
 }
 
-Assert-CleanupPath $TemporaryRoot
-if ([IO.Path]::GetPathRoot($TemporaryRoot) -eq $TemporaryRoot) { throw '任务临时根须为专用目录。' }
+if ($temporaryRoot.StartsWith('<')) { throw '请先在部署副本中配置任务临时根。' }
+Assert-CleanupPath $temporaryRoot
+if ([IO.Path]::GetPathRoot($temporaryRoot) -eq $temporaryRoot) { throw '任务临时根须为专用目录。' }
 Assert-CleanupPath $TaskDirectory
 Assert-CleanupPath $LiteralPath
-if ([IO.Path]::GetDirectoryName($TaskDirectory) -cne $TemporaryRoot -or
+if ([IO.Path]::GetDirectoryName($TaskDirectory) -cne $temporaryRoot -or
     ($LiteralPath -cne $TaskDirectory -and !$LiteralPath.StartsWith($TaskDirectory + '\', [StringComparison]::Ordinal))) {
     throw '目标超出本次任务目录。'
 }

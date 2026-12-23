@@ -37,7 +37,8 @@ git clone --depth 1 https://github.com/Czerror/global-agents.git
 
 1. **全局指令**　同一宿主只维护一个全局入口。按[模板说明](instructions/AGENTS.md#使用)填写参数并按环境裁剪。新建时只复制「可复制正文」，已有入口时在原处合并，已部署本仓模板则核对后复用。项目专属规则留在项目中。
 2. **所选技能**　确认宿主已配置本仓全局指令后，将 `skills/` 下选定的完整目录复制到技能根目录。以 `ask-me` 为例，入口应为 `<技能根目录>/ask-me/SKILL.md`。保留参考页、脚本、元数据和许可。按实际安装结果补齐调用要求，未安装的技能沿用项目约定。
-3. **知识库接入**　仅在配置指令且需要接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，核对库规范和交接链接。未接入时按模板的「可选知识库」说明移除相关要求，保留交接和收尾。
+3. **Windows 清理脚本**　安装或更新 `shell-commands` 时，按[部署说明](DEPLOY-PROMPT.md#固定-windows-任务临时根)将已确认的任务临时根写入安装副本。更换临时根后须重新部署该副本。
+4. **知识库接入**　仅在配置指令且需要接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，核对库规范和交接链接。未接入时按模板的「可选知识库」说明移除相关要求，保留交接和收尾。
 
 从旧版 `dev-workflow` 迁移时，技能目录和全局指令中的调用名同步改为 `ask-me`。
 
@@ -50,7 +51,7 @@ git clone --depth 1 https://github.com/Czerror/global-agents.git
 python -B -X utf8 skills/ask-me/scripts/selfcheck.py --root "<技能根目录>/ask-me"
 ```
 
-看到 `[SELFCHECK] PASS` 且退出码为 `0`，表示元数据、编码和本地引用等检查通过。原样复制时可在命令末尾加 `--sync-check skills/ask-me` 与源目录逐文件比对。保留了本地定制时，单独核对预期差异。
+看到 `[SELFCHECK] PASS` 且退出码为 `0`，表示元数据、编码和本地引用等检查通过。原样复制时可在命令末尾加 `--sync-check skills/ask-me` 与源目录逐文件比对。脚本中已写入的临时根和其他本地定制须单独核对。
 
 **另开一个宿主会话**，核实全局指令的加载来源。已安装技能时，核对技能清单，按名称调用并读取一份参考页。若仍显示旧内容，先检查实际加载路径和同名副本。
 
