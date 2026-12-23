@@ -21,7 +21,7 @@ while (-not $quit) {
 }
 ```
 
-- `switch` 中的 `break` 只退出当前 `switch`，退出外层 `while` 可用示例中的标志位。
+- `switch` 中的 `break` 只退出当前 `switch`，退出外层 `while` 可用示例中的标志位或带标签的 `break`。
 - `Read-Host` 遇到 EOF 可能返回 `$null`。用字符串插值后再调用 `Trim()`。若空输入和 EOF 行为不同，须在转换前区分。
 - 刷新前确认输出是否指向交互式终端。重定向时避免调用依赖控制台的 `Clear-Host`，保留状态变化供核对。
 

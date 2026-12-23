@@ -17,6 +17,6 @@
 - **地图**　列明目标和范围，区分已定、未决、尚难表述和范围外的事项。已解决的问题只留结论摘要和原工单链接，详情留在原工单。
 - **决策工单**　每张工单处理一个问题，标明阻塞关系和前置操作。事实不明时做[调查或研究](investigation-and-research.md)，交互或状态难以判断时做[原型验证](design.md#原型验证)，须由用户决定的事项在规划时按[需求澄清](#需求澄清)处理。项目使用 `wayfinder:*` 时沿用该分类，实施工单单独管理。
 - **续做**　核对目标、已有结论和可处理的问题。优先处理用户指定或分配给自己的工单。需另选时，按项目约定认领未受阻且无人处理的工单。在原工单记录结论、依据和影响，按约定关闭并更新地图。只将能说清的问题拆成新工单。
-- **结束条件**　只暂停依赖未决事项的工作，其余按约定推进。所需决定明确后结束规划，按约定交付方案或继续实施。
+- **结束条件**　所需决定明确后结束规划，按约定交付方案或继续实施。
 
 方法参考 Matt Pocock 的 [grilling](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills/productivity/grilling)、[wayfinder](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/wayfinder)，已按本工作流调整。[MIT 许可](LICENSE-Matt-Pocock.txt)

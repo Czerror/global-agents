@@ -44,6 +44,6 @@
 
 ## 修改与同步
 
-修改或同步技能前查明真实路径、来源、宿主及副本。仅按授权修改源文件或独立副本、同步副本，不改宿主插件缓存。
+核实共享源、链接和独立副本的对应关系，不修改宿主插件缓存。
 
 本地适配版，依据 [pstack `reflect`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/reflect/SKILL.md) 编写。[MIT 许可](LICENSE-pstack.txt)

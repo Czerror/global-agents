@@ -13,7 +13,7 @@
 
 - 用 `send_message` 按会话 ID 联系父代理、子代理或已知 ID 的同级成员，按[成员直联](../SKILL.md#成员直联)交接。
 - 运行中的成员可接收补充信息。空闲成员收到消息就按原上下文续做，即使写了「无需回复」。切换工单前确认该成员能访问新工作树。
-- 用 `manage_subagents` 查看或终止直属成员，CLI 也可用 `/agents` 查看状态。终止前先整合改动或保存产物。终止会一并结束后代并删除该成员的 `share` 或 `branch` 工作区。终止后无法唤醒，按[换人规则](../SKILL.md#成员复用)交接。
+- 用 `manage_subagents` 查看或终止直属成员，CLI 也可用 `/agents` 查看状态。终止前先整合改动或保存产物。终止会结束后代并删除该成员的 `share` 或 `branch` 工作区，若不符合「删除硬护栏」则保留现场并报告。终止后无法唤醒，按[换人规则](../SKILL.md#成员复用)交接。
 - 子代理状态不含后台 Shell 作业，移交前用 `manage_task` 另查。
 
 [官方子代理说明](https://antigravity.google/docs/subagents/?app=cli)

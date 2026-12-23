@@ -1,38 +1,38 @@
 ---
 name: ask-me
-description: 事实调查、专题研究与配图；需求、设计、原型、规格与工单；前端设计与验收；代码开发、审查、测试、诊断、影响分析、性能测量、交付与发版；PR 与技术文档编审；代写、文本翻译与审校、工作区记录与交接；代理指令审计精简、会话复盘、技能优化、修改与同步、误触发或漏用、消融盲测与上下文开销估算。
+description: 用于调查研究与配图、软件设计与开发、审查与交付、写作、翻译与审校、项目记录与交接，以及代理指令和技能的维护与评测。
 metadata:
-  short-description: "调查研究与配图、需求与设计、前端验收、代码开发与交付、技术文档编审、各类文本的翻译与审校、代理指令和技能的优化与评测"
+  short-description: "调查研究与配图、需求与设计、前端验收、代码开发与交付、写作、翻译与审校、代理指令和技能的优化与评测"
 ---
 
 # Ask Me
 
-目标、范围不明或取舍待用户确认时，先[澄清需求](references/requirements-and-decisions.md#需求澄清)。受派成员按简报定范围，缺关键决定上报派发方。
+须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。目标、范围不明或须用户取舍时先[澄清](references/requirements-and-decisions.md#需求澄清)。受派成员按简报定范围，缺关键决定上报派发方。
 
 ## 任务判断
 
 - 按交付物定职责和专业视角，不随材料主题改变。
-- 沿用用户未改变的范围、授权、技术决策、交付方式和终点。单独审查、审计、调研只读，按范围报告结论和证据，审查还须指出位置与影响。仅查直接影响判断的引用，不跨项目找例证。无关问题只报告。
-- 按需选读，先验证影响结论的前提，消除冲突。解释行为查实现和调用点。续做先按差异或输入指纹定位变化。未变原文可见就复用，缺证、冲突或需独立核查再读。
-- **分工**　除简单任务和局部小改外，明确写区和验收条件后优先委派可独立开发或受益于并行、独立审查、上下文隔离的任务。
-- 验收条件须能检出偏差。仅润色已验收回复时只复核成稿。
-- 用户要求或需跨会话续做时交接。交接、记日记、另存报告或保留过程材料前读[记录与交接](references/workspace.md#记录与交接)。
+- 沿用已确认且未变的范围、授权、技术决策和交付约定。单独审查、审计、调研或排查只读，限查直接相关依据。审查说明位置、证据和影响。
+- 解释行为核对实现与调用点。续做按差异或输入指纹定位变化，复用[等效证据](#任务规模与验收)。
+- **分工**　除简单任务和局部小改外，明确写区和验收条件后，优先委派可独立实施或受益于并行、独立审查、上下文隔离的任务。
+- 验收须能检出偏差。仅润色已验收的回复时只复核成稿。
+- 需要交接、记录或留存材料时，按[记录与交接](references/workspace.md#记录与交接)处理。
 
 ## 规划与设计
 
 - 按需[领域建模](references/design.md#领域建模)、[设计模块与接口](references/design.md#模块与接口设计)或[验证原型](references/design.md#原型验证)，说明取舍和验证缺口。跨会话决策相互依赖时用[决策地图](references/requirements-and-decisions.md#跨会话决策地图)。
 - [前端设计与验收](references/frontend-design.md)实测目标视口。
-- 编写[规格](references/specification-and-tickets.md#编写规格)，按可验证结果[拆分工单](references/specification-and-tickets.md#拆分工单)。[跨模块迁移](references/specification-and-tickets.md#跨模块迁移)先定切换顺序。仅规划时交付方案或工单，获准创建才[登记](references/specification-and-tickets.md#工单登记)。
+- 按用户要求、项目约定和[任务规模](#任务规模与验收)决定是否编写[规格](references/specification-and-tickets.md#编写规格)、[拆分可独立验收的工单](references/specification-and-tickets.md#拆分工单)。[跨模块迁移](references/specification-and-tickets.md#跨模块迁移)先定切换顺序。仅规划时交付方案或工单，获准创建才[登记](references/specification-and-tickets.md#工单登记)。
 
 ## 开发模式与交付
 
-主线程按需求和证据定技术方案、测试范围、工单粒度与依赖，负责分工、整合和最终验收。实现者在指定写区编码、定向验证和修复。
+主线程依据需求和证据决定技术方案、测试范围、工单粒度和依赖，负责分工、整合与最终验收。实现者在写区内编码、定向验证和修复。
 
-工单、隔离、门禁、推送等按用户指定执行，未指定时遵循当前分支 `AGENTS.md`。
+在宿主允许的范围内，仓库流程按用户要求、当前分支 `AGENTS.md` 及项目约定、宿主默认值、技能预设的顺序确定。
 
 - 按项目要求[隔离工作区](references/planning-and-implementation.md#工作区隔离)，按[规模](#任务规模与验收)决定是否[逐单实施](references/planning-and-implementation.md#按工单逐项实施)。依[规范](#全局编码与测试规范)完成[实施与验证](references/planning-and-implementation.md#实施与验证)，按约定[提交](references/planning-and-implementation.md#提交改动)。
 - 用户限定[本地交付](references/review-and-delivery.md#31-本地交付)或无需远端操作时不访问远端仓库。非 Git 目录跳过 Git 流程，仅在修改已有文件前备份原件到任务临时目录。
-- [远程交付](references/review-and-delivery.md#32-远程交付)按约定止于推送、交审或合入。仅约定合入时跟踪 CI、合入并[收尾](references/review-and-delivery.md#4-合入后收尾)。
+- [远程交付](references/review-and-delivery.md#32-远程交付)按约定止于推送、交审或合入，合入后[收尾](references/review-and-delivery.md#4-合入后收尾)。
 - 仅[起草或审校 PR 文案](references/pr-writing.md)不启动代码交付。[发版与重试](references/release.md)独立于合入，仅核验不发布。
 
 ## 审查
@@ -45,8 +45,8 @@ metadata:
 
 ## 诊断与分析
 
-- [缺陷诊断](references/testing-and-diagnosis.md#缺陷诊断)查根因，定位引入点时[溯源](references/testing-and-diagnosis.md#缺陷与回归溯源)。仅排查时只读。
-- 按清单核查[性能诊断、版本比较、技术选型与热路径验收](references/benchmark-checklist.md)。
+- [缺陷诊断](references/testing-and-diagnosis.md#缺陷诊断)查根因，定位引入点时[溯源](references/testing-and-diagnosis.md#缺陷与回归溯源)。
+- 性能诊断、涉及性能的比较与选型、热路径验收，按[性能核查清单](references/benchmark-checklist.md)选择测量范围。
 - 反复改错文件或重复实现时[核查命名与模块归属](references/code-discoverability.md)，提出重构建议。
 
 ## 调查与研究
@@ -55,10 +55,10 @@ metadata:
 
 ## 写作与翻译
 
-代写按[用途和受众](references/writing.md)取舍。每次修改文案后[复核成稿](references/writing.md#文案修改后复核)。
+受托写作或改稿时，按[用途和受众](references/writing.md)取舍，改稿后[复核成稿](references/writing.md#文案修改后复核)。
 
 - 按读者任务[编审技术文档](references/writing.md#技术文档编审)。
-- [各类文本翻译与审校](references/writing.md#翻译与审校)保留原意、语气和语域，同权双语维护须授权。
+- [翻译与审校](references/writing.md#翻译与审校)适用于各类文本，同权双语维护须授权。
 - 按目标语言[校对中英文排版](references/writing.md#中英文排版)，保留机器可读字段格式。
 - [审校提示词和可见文案](references/writing.md#文案与提示词审校)时核实来源与输出，获授权且能验证行为才改。
 - [精简文档、注释或代理指令](references/writing.md#精简与语义核对)时保留原意、补齐必要契约。
@@ -81,7 +81,7 @@ metadata:
 
 按改动实质和项目硬性条件分级。达到项目规模复核阈值时先查风险与依赖。
 
-按影响验证可观察行为，交付前满足项目门禁和执行要求。逐项复用输入未变且等效的证据（含组合命令和测试内构建），只补验受影响或缺证部分。
+按影响验证可观察行为，完成指定步骤和项目门禁。复用输入未变的等效证据（含组合命令和测试内构建），只补验受影响、缺证、冲突或须独立核查的部分。
 
 | 规模 | 判断与实施 | 交付前验证 |
 |---|---|---|
@@ -101,6 +101,6 @@ metadata:
 
 ## 协作与工作区
 
-- 选目录或查库前读[目录与查库](references/workspace.md#目录与查库)。委派与写区交接按 `subagent-delegation`，工具与参数按宿主确认。
+- 选目录、查库或续做见[目录与查库](references/workspace.md#目录与查库)，已安装 `subagent-delegation` 时按其规则委派和移交写区，否则遵循项目约定。
 - 保留用户改动和有意删除的文件。仅当前分支缺指令文件、任务明确需要且项目备份相符时恢复。禁用 `reset --hard` 和 `clean`。发版按项目流程同步分支。不启停现役服务。
 - 缺外部技能时首次说明名称和来源。能按同一标准验收就继续，交付时列未用规程和安装入口。

@@ -7,7 +7,7 @@ metadata:
 
 # 本机 Shell 规范
 
-结合退出码和输出判断是否生效，必要时查目标状态。优先 Git Bash 或 DSH UCRT64，Windows 原生命令、.NET API 和交互脚本用 [PowerShell](references/pwsh.md)。清理或删除前读[收尾与删除](references/cleanup.md)，按对象核验。
+须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。结合退出码和输出判断是否生效，必要时查目标状态。优先 Git Bash 或 DSH UCRT64，Windows 原生命令、.NET API 和交互脚本用 [PowerShell](references/pwsh.md)。清理或删除前读[收尾与删除](references/cleanup.md)，按对象核验。
 
 ## 命令与路径
 
@@ -32,7 +32,7 @@ metadata:
 - **DSH**　`bash`、`pwsh` 支持后台时默认显式传 `run_in_background: true`。`timeoutMs` 只限前台，到期按配置转后台或终止。
 - DSH 返回 `background` 或 `promoted` 就记 `jobId`。通知含所需输出和退出码即可验收，否则用 `job_output({ job_id: jobId })` 补取增量或状态。仅剩等待时加 `wait: true`，`timeout_ms` 只限本次等待。`running`、`stopping` 均未结束，`completed` 仍查退出码。
 
-超时先查状态、产物和端口。中断或缺退出码时说明未验证项，只汇总已完成的测试阶段。后台任务结束后复查需保留的子进程。
+回执不明先查状态、产物，服务另查端口。中断或缺退出码时只汇总已完成阶段，注明未验证项。后台任务结束后复查需保留的子进程。
 
 ## 测试隔离
 
