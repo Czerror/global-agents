@@ -58,6 +58,8 @@ python -B -X utf8 skills/ask-me/scripts/selfcheck.py --root "<技能根目录>/a
 
 ## 来源与许可
 
+本仓库的原创内容采用 [MIT 许可证](LICENSE)，第三方内容沿用原许可和版权声明。
+
 初版全局指令模板和三项技能迁自 [Czerror/ai-memory-template 的 6c410ee](https://github.com/Czerror/ai-memory-template/tree/6c410ee37f34b8092938cafb156efa9c26221c76)。[写作与翻译参考页](skills/ask-me/references/writing.md)等资料保留了上游来源。
 
 `ask-me` 随附的许可分别适用于对应的上游内容，复制时请一并保留。[DeepSeek](skills/ask-me/references/LICENSE-DeepSeek.txt) · [Matt Pocock](skills/ask-me/references/LICENSE-Matt-Pocock.txt) · [pstack](skills/ask-me/references/LICENSE-pstack.txt) · [skill-cleaner](skills/ask-me/scripts/LICENSE)
