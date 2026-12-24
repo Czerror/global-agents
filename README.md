@@ -2,6 +2,8 @@
 
 本仓库提供中文[全局指令](instructions/AGENTS.md)和三项配套技能，供 AI 编码代理使用。全局指令可单独部署，**安装任一技能须配套本仓全局指令**。知识库可选。
 
+无头浏览器推荐 [moli](https://github.com/lexmount/moli)。可沿用已有工具，部署时不会自动安装 `moli`。
+
 ## 选择部署范围
 
 | 使用方式 | 部署内容 |
@@ -23,7 +25,7 @@
 请阅读 https://raw.githubusercontent.com/Czerror/global-agents/main/DEPLOY-PROMPT.md，为当前宿主配置本仓全局指令并安装 ask-me，完成后验证。已有本仓全局指令时复用原入口，保留本地定制。
 ```
 
-已给出的路径会直接沿用。其余必要路径每次只问一个，等你答复后再继续。
+代理沿用已知路径，其余必要路径逐项询问。即使只配置全局指令，也会[检查清理环境](DEPLOY-PROMPT.md#选择清理环境)。缺少 PowerShell 7+ 时，代理会询问是否下载安装，得到明确同意后才执行。拒绝安装不影响其余部署。
 
 ## 手动部署
 
@@ -33,11 +35,13 @@
 git clone --depth 1 https://github.com/Czerror/global-agents.git
 ```
 
+用 `pwsh --version` 检查目标宿主的清理环境。缺少 PowerShell 7+ 时，可按[部署提示词](DEPLOY-PROMPT.md#选择清理环境)补装或使用 Git Bash。两者均不可用时，只暂停相关删除。
+
 按所选范围核对实际加载位置。更新已有配置前先备份，逐项合并差异，保留原有定制。
 
 1. **全局指令**　同一宿主只维护一个全局入口。按[模板说明](instructions/AGENTS.md#使用)填写参数并按环境裁剪。新建时只复制「可复制正文」，已有入口时在原处合并，已部署本仓模板则核对后复用。项目专属规则留在项目中。
 2. **所选技能**　确认宿主已配置本仓全局指令后，将 `skills/` 下选定的完整目录复制到技能根目录。以 `ask-me` 为例，入口应为 `<技能根目录>/ask-me/SKILL.md`。保留参考页、脚本、元数据和许可。按实际安装结果补齐调用要求，未安装的技能沿用项目约定。
-3. **Windows 清理脚本**　安装或更新 `shell-commands` 时，按[部署说明](DEPLOY-PROMPT.md#固定-windows-任务临时根)将已确认的任务临时根写入安装副本。更换临时根后须重新部署该副本。
+3. **Windows 只读核验脚本**　在 Windows 安装或更新 `shell-commands` 时，按[部署说明](DEPLOY-PROMPT.md#固定-windows-任务临时根)将已确认的任务临时根写入安装副本。更换临时根后须重新部署该副本。脚本可选，仅用于核验。
 4. **知识库接入**　仅在配置指令且需要接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，核对库规范和交接链接。未接入时按模板的「可选知识库」说明移除相关要求，保留交接和收尾。
 
 从旧版 `dev-workflow` 迁移时，技能目录和全局指令中的调用名同步改为 `ask-me`。
@@ -55,7 +59,7 @@ python -B -X utf8 skills/ask-me/scripts/selfcheck.py --root "<技能根目录>/a
 
 **另开一个宿主会话**，核实全局指令的加载来源。已安装技能时，核对技能清单，按名称调用并读取一份参考页。若仍显示旧内容，先检查实际加载路径和同名副本。
 
-[技能目录审计](skills/ask-me/references/skill-catalog-budget.md)的静态清单模式另需 Python 3.12+ 和 PyYAML。[菜单验证](skills/shell-commands/references/test-harness.md)和 [Windows 临时目录只读核验](skills/shell-commands/references/pwsh.md#删除前核对)需要 PowerShell 7。以上工具按需使用。
+[技能目录审计](skills/ask-me/references/skill-catalog-budget.md)的静态清单模式另需 Python 3.12+ 和 PyYAML。[菜单验证](skills/shell-commands/references/test-harness.md)和 [Windows 临时目录只读核验](skills/shell-commands/references/pwsh.md#删除前核对)需要 PowerShell 7+。以上工具按需使用。
 
 ## 来源与许可
 

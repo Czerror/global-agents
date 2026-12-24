@@ -9,7 +9,7 @@ metadata:
 
 须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。
 
-结合退出码和输出判断是否生效，必要时查目标状态。优先 Git Bash 或 DSH UCRT64，Windows 原生命令、.NET API 和交互脚本用 [PowerShell](references/pwsh.md)。清理或删除前读[收尾与删除](references/cleanup.md)，按对象核验。
+结合退出码和输出判断是否生效，必要时查目标状态。清理或删除前读[收尾与删除](references/cleanup.md)，按其规定选用 Shell。其余操作优先用 Git Bash 或 DSH UCRT64，Windows 原生命令、.NET API 和交互脚本用 [PowerShell](references/pwsh.md)。
 
 ## 命令与路径
 

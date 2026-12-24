@@ -31,13 +31,9 @@ foreach ($listener in $listeners) {
 
 ## 删除前核对
 
-`Resolve-Path -LiteralPath` 核实真实路径和范围，不能只比前缀。沿原路径从根到目标逐级用 `Get-Item -LiteralPath '<待查绝对路径>' -Force -ErrorAction Stop` 检查 `Attributes` 和 `LinkType`。
-
-整删前用 `Get-ChildItem -LiteralPath` 加 `-Force -ErrorAction Stop` 逐层核查全部子项的同一组属性。遇链接或重解析点即停，不跟随。
-
-无 Git 管理项的普通临时目录可用只读脚本 [Test-TaskCleanup.ps1](../scripts/Test-TaskCleanup.ps1) 合并核验。`-TaskDirectory` 指定临时根下本次独占的一级目录，`-LiteralPath` 指定核验目标（默认任务目录），`-Keep` 列出保留项。路径用 Windows 盘符绝对路径，反斜杠分隔，末尾不加分隔符。另核归属、授权和停写，结果不符即停。
-
-普通文件或目录只准直接、独立执行 `Remove-Item -LiteralPath '<已核实的完整绝对路径>'`，单引号内原样写一个路径，仅整删已核实边界且无链接的非空目录可加 `-Recurse`，只读项按需加 `-Force`，禁止其他任何写法。
+- 用 `$PSVersionTable.PSVersion` 确认当前进程符合[版本要求](cleanup.md#逐项核对与复查)，按[删除命令](cleanup.md#删除命令)执行。
+- 逐级用 `Get-Item -LiteralPath '<绝对路径>' -Force -ErrorAction Stop` 检查 `Attributes` 和 `LinkType`，再用 `Resolve-Path -LiteralPath` 核实真实路径和范围。整删时用 `Get-ChildItem -LiteralPath '<目录绝对路径>' -Force -ErrorAction Stop` 逐层核查，不跟随链接。目录联接另查 `Target`。
+- 无 Git 管理项的任务目录可用 [Test-TaskCleanup.ps1](../scripts/Test-TaskCleanup.ps1) 合并核验。`-TaskDirectory` 指定临时根下本次独占的一级目录，`-LiteralPath` 指定核验目标（默认任务目录），`-Keep` 列出保留项。使用反斜杠分隔的盘符绝对路径。另核归属、授权和停写。
 
 ## 常见解析问题
 

@@ -22,11 +22,29 @@ function Test-CleanupOverlap([string] $Ancestor, [string] $Path) {
         $Path.StartsWith($Ancestor.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)
 }
 
-function Assert-CleanupEntry($Entry) {
-    if (($Entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $Entry.LinkType) {
-        throw '发现链接或重解析点。'
-    }
+function Get-CleanupEntryKind($Entry) {
     if ($Entry.Name -ieq '.git') { throw '发现 Git 管理项，不适用普通临时目录核验。' }
+    if ($null -eq $Entry.Attributes -or $null -eq $Entry.PSIsContainer -or !$Entry.PSObject.Properties['LinkType']) {
+        throw '无法核实文件属性或链接类型。'
+    }
+    $linkType = $Entry.LinkType
+    if ($Entry.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        switch ($linkType) {
+            'SymbolicLink' {
+                if ($Entry.PSIsContainer) { return 'DirectorySymbolicLink' }
+                return 'FileSymbolicLink'
+            }
+            'Junction' {
+                # Junction 与卷挂载点共用标签。只读入口记录的路径，不解析目标。
+                if ($Entry.PSIsContainer -and [string]$Entry.Target -match '^[A-Za-z]:\\') { return 'Junction' }
+            }
+        }
+        throw "重解析点类型未知或无法核实。$($Entry.FullName)"
+    }
+    if ($linkType -eq 'HardLink' -and !$Entry.PSIsContainer) { return 'HardLink' }
+    if ($linkType) { throw "无法核实链接类型。$($Entry.FullName)" }
+    if ($Entry.PSIsContainer) { return 'Directory' }
+    return 'File'
 }
 
 function Get-CheckedEntry([string] $Value) {
@@ -36,7 +54,7 @@ function Get-CheckedEntry([string] $Value) {
     }
     while ($parts.Count) {
         $item = Get-Item -LiteralPath $parts.Pop() -Force -ErrorAction Stop
-        Assert-CleanupEntry $item
+        if ((Get-CleanupEntryKind $item) -notin 'Directory', 'File', 'HardLink') { throw '目标路径含符号链接或目录联接。' }
     }
     if ((Resolve-Path -LiteralPath $Value -ErrorAction Stop).ProviderPath -cne $Value) {
         throw '实际路径与指定路径不符。'
@@ -70,16 +88,32 @@ foreach ($retained in $Keep) {
 $entry = Get-CheckedEntry $LiteralPath
 if (!$entry.PSIsContainer) { throw '只核验目录。' }
 $files = $folders = 0
+$hardLinks = $fileSymbolicLinks = $directorySymbolicLinks = $junctions = 0
 $readOnly = [int][bool]($entry.Attributes -band [IO.FileAttributes]::ReadOnly)
 $pending = [Collections.Generic.Stack[string]]::new()
 $pending.Push($LiteralPath)
 while ($pending.Count) {
     $folder = $pending.Pop()
     foreach ($child in (Get-ChildItem -LiteralPath $folder -Force -ErrorAction Stop)) {
-        Assert-CleanupEntry $child
-        if ($child.PSIsContainer) { $folders++; $pending.Push($child.FullName) }
-        else { $files++ }
+        switch (Get-CleanupEntryKind $child) {
+            'Directory' { $folders++; $pending.Push($child.FullName) }
+            'File' { $files++ }
+            'HardLink' { $files++; $hardLinks++ }
+            'FileSymbolicLink' { $fileSymbolicLinks++ }
+            'DirectorySymbolicLink' { $directorySymbolicLinks++ }
+            'Junction' { $junctions++ }
+        }
         if ($child.Attributes -band [IO.FileAttributes]::ReadOnly) { $readOnly++ }
     }
 }
-[pscustomobject]@{ Path = $LiteralPath; Files = $files; Subdirectories = $folders; ReadOnly = $readOnly }
+[pscustomobject]@{
+    Path = $LiteralPath
+    Files = $files
+    Subdirectories = $folders
+    ReadOnly = $readOnly
+    # 仅统计 LinkType 识别出的硬链接。零值不能证明文件属性未共享。
+    HardLinks = $hardLinks
+    FileSymbolicLinks = $fileSymbolicLinks
+    DirectorySymbolicLinks = $directorySymbolicLinks
+    Junctions = $junctions
+}
