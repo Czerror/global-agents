@@ -7,7 +7,9 @@ metadata:
 
 # 子代理委派
 
-须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。按发起委派的宿主选读 [Codex](references/codex.md)、[DSH](references/dsh.md) 或 [Antigravity（AGY）](references/agy.md)。DSH 调用外部模型仍读 DSH。按可用工具委派，区分工具缺失与执行故障，只暂停受影响的步骤。
+须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。
+
+按发起委派的宿主选读 [Codex](references/codex.md)、[DSH](references/dsh.md) 或 [Antigravity（AGY）](references/agy.md)。DSH 调用外部模型仍读 DSH。按可用工具委派，区分工具缺失与执行故障，只暂停受影响的步骤。
 
 ## 分工与简报
 

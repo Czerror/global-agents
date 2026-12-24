@@ -7,13 +7,15 @@ metadata:
 
 # 本机 Shell 规范
 
-须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。结合退出码和输出判断是否生效，必要时查目标状态。优先 Git Bash 或 DSH UCRT64，Windows 原生命令、.NET API 和交互脚本用 [PowerShell](references/pwsh.md)。清理或删除前读[收尾与删除](references/cleanup.md)，按对象核验。
+须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。
+
+结合退出码和输出判断是否生效，必要时查目标状态。优先 Git Bash 或 DSH UCRT64，Windows 原生命令、.NET API 和交互脚本用 [PowerShell](references/pwsh.md)。清理或删除前读[收尾与删除](references/cleanup.md)，按对象核验。
 
 ## 命令与路径
 
 - 涉及 Git 工作区查 `git status`。
 - 用任务专属变量名，避开 `$HOME`、`$TEMP`、`$PROFILE`、`$PWD`、`$PSHOME` 等。PowerShell 变量名不分大小写，通过 `$env:USERPROFILE` 只读访问家目录。
-- 在任务临时根目录用 `git -C "$Repo" <cmd>`、`pnpm --dir "$Repo" <script>`。`$Repo` 用绝对路径，脚本查仓库 `package.json`。
+- 在任务临时目录下执行仓库命令时，用 `git -C "$Repo" <cmd>`、`pnpm --dir "$Repo" <script>`。`$Repo` 用绝对路径，脚本查仓库 `package.json`。
 - 测试或运行会生成临时文件的仓库命令时，同次调用把 `TEMP`、`TMP` 指向已建任务专属目录 `$Task`。从 Git Bash 或 DSH UCRT64 启动 Windows 程序前，先用 `TaskWin=$(cd -- "${Task:?}" && pwd -W)` 取 Windows 绝对路径，成功才执行 `export TEMP="$TaskWin" TMP="$TaskWin"`。
 
 ## 输入与输出
