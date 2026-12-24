@@ -30,6 +30,6 @@
 列出实际执行的检查和观察结果。有可比证据时展示改动前后的差异。未验证的部分写明原因和影响。
 ```
 
-正文概括整个 PR。更新时对照最新差异，保留有效内容，替换失效结论。按需引用已有测试输出、截图或录屏。缺少改动前的实测结果时，区分推断和观察。不为填充模板重跑检查或另存材料。
+正文概括整个 PR。更新时对照最新差异，保留有效内容，替换失效结论。性能数据只列关键结果，按需引用已有测试输出、截图或录屏。缺少改动前的实测结果时，区分推断和观察。不为填充模板重跑检查或另存材料。
 
-正文结构根据 [pstack 的 PR 撰写指南](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) 做了本地适配。[MIT 许可](LICENSE-pstack.txt)
+[pstack 许可](LICENSE-pstack.txt)

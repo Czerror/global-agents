@@ -13,7 +13,7 @@
 
 | 技能 | 适用场景 |
 |---|---|
-| [ask-me](skills/ask-me/SKILL.md) | 调查研究、规划设计、代码开发与审查、交付、技术写作、翻译审校、代理指令与技能评测。 |
+| [ask-me](skills/ask-me/SKILL.md) | 按[方法选择树](skills/ask-me/SKILL.md#方法选择树)选用需求与规划、工单管理、调查与科研、设计与开发、审查与交付、写作与翻译、代理维护与评测方法。 |
 | [shell-commands](skills/shell-commands/SKILL.md) | 执行 Shell 命令、跟踪作业、核验临时目录、清理工作区与验证 PowerShell 交互脚本。 |
 | [subagent-delegation](skills/subagent-delegation/SKILL.md) | 在 Codex、DSH 和 Antigravity 中分配子任务、划分写入范围、交接和验收。 |
 
@@ -65,6 +65,6 @@ python -B -X utf8 skills/ask-me/scripts/selfcheck.py --root "<技能根目录>/a
 
 本仓库的原创内容采用 [MIT 许可证](LICENSE)，第三方内容沿用原许可和版权声明。
 
-初版全局指令模板和三项技能迁自 [Czerror/ai-memory-template 的 6c410ee](https://github.com/Czerror/ai-memory-template/tree/6c410ee37f34b8092938cafb156efa9c26221c76)。[写作与翻译参考页](skills/ask-me/references/writing.md)等资料保留了上游来源。
+初版全局指令模板和三项技能迁自 [Czerror/ai-memory-template 的 6c410ee](https://github.com/Czerror/ai-memory-template/tree/6c410ee37f34b8092938cafb156efa9c26221c76)。`ask-me` 旧版各专项的上游链接与版本见[重构前的来源记录](https://github.com/Czerror/global-agents/tree/46c782327cb205cd52e60ada3c4156d75226a40e/skills/ask-me/references)。
 
 `ask-me` 随附的许可分别适用于对应的上游内容，复制时请一并保留。[DeepSeek](skills/ask-me/references/LICENSE-DeepSeek.txt) · [Matt Pocock](skills/ask-me/references/LICENSE-Matt-Pocock.txt) · [pstack](skills/ask-me/references/LICENSE-pstack.txt) · [skill-cleaner](skills/ask-me/scripts/LICENSE)

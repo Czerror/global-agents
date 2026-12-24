@@ -1,6 +1,6 @@
 # TypeScript 最佳实践
 
-编写、重构或审查 `.ts`、`.tsx` 文件中的复杂类型时使用。遵循[「类型与边界」](planning-and-implementation.md#编码规范)，让编译器拦截非法状态、原始类型混用和分支遗漏。外部数据在入口解析一次，内部信任已验证的类型。
+编写、重构或审查 `.ts`、`.tsx` 文件中的复杂类型时使用。遵循[「类型与边界」](coding-standards.md)，让编译器拦截非法状态、原始类型混用和分支遗漏。外部数据在入口解析一次，内部信任已验证的类型。
 
 | 规则 | 要点 |
 |---|---|
@@ -24,6 +24,4 @@
 
 **时间范围**　用起点和时长推算终点时，`durationMs: number` 仍允许 `-1`。若业务要求时长为有限非负数，在输入边界或构造时用 `Number.isFinite(durationMs) && durationMs >= 0` 校验一次。需要区分普通数字和时长时，校验通过后再用品牌类型 `DurationMs`。
 
-## 来源
-
-本页参考 [pstack 类型指南](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/typescript-best-practices/SKILL.md)和 [TypeScript 代码示例](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/typescript-best-practices/references/patterns.md#constructive-modeling)。[MIT 许可](LICENSE-pstack.txt)
+[pstack 许可](LICENSE-pstack.txt)

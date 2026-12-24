@@ -1,6 +1,10 @@
 # 写作、翻译、排版与精简
 
-按用途、受众和目标语言选读。代写只保留受众所需，区分已发生与未发生的事。
+按用途、受众和目标语言选读。
+
+## 写作与改稿
+
+代写只保留受众所需，区分已发生与未发生的事。精简时[核对语义](#精简与语义核对)。
 
 ## 技术文档编审
 
@@ -8,8 +12,9 @@
 
 - **操作指南**　按实际入口写前提、步骤和成功标志，一句一项指令，一段一个主题。操作前交代风险后果，说明如何识别已知失败并恢复。
 - **接口与配置**　区分默认值和示例值。写明调用方须区分的返回值、失败方式、时序、副作用和责任归属。涉及取消或持久化时，说明生效时间和完成后的保证。
-- **事实核查**　对照当前实现和使用方核实约定，在授权内按文中步骤实测命令、示例，区分约定、实测与未验证项。
-- **事实归属**　每项事实只在一处详述，其他位置按需引用。摘要须能独立读懂。先查生成内容的使用处，再改源文件并重新生成。复核受影响的导航、链接和配套译文。
+- **事实核查**　对照适用约定和现有证据校对技术描述、命令与示例，区分约定、实测结果和未验证项。
+- **事实归属**　每项事实只在一处详述，其他位置按需引用。摘要须能独立读懂。
+- **更新文档**　修改生成内容时，先查使用处，再改源文件并重新生成。
 
 ## 翻译与审校
 
@@ -51,13 +56,12 @@
 
 ## 文案与提示词审校
 
-审校实际使用的提示词、UI 文案、CLI 文案或诊断信息时，沿调用路径核对来源和实际输出。修改这类文案按行为变更处理。
+审校实际使用的提示词、UI 文案、CLI 文案或诊断信息时，沿调用路径核对来源和实际输出。诊断信息写明出错对象、违反的规则和必要的修正方法。
 
-仅在获准修改相应文案且能验证对应行为时修改，否则保留原文并说明原因。
+修改实际生效的文案或提示词时，按受影响的行为核对。
 
-诊断信息写明出错对象、违反的规则和必要的修正方法。
-
-修改后用实际场景验证结果，按项目要求更新可运行的快照或界面证据。
+1. 仅在获准修改相应文案且能验证对应行为时修改，否则保留原文并说明原因。
+2. 修改后用实际场景验证结果，按项目要求更新可运行的快照或界面证据。
 
 ## 精简与语义核对
 
@@ -78,19 +82,11 @@
 - **措辞**　核对术语、指代和搭配，确保同一概念用词一致，数量和单位与对象相符。
 - **排版**　按目标语言复核标点、间距和换行。中英文参照[中英文排版](#中英文排版)。改动模板字段前先查解析规则。
 
-## 来源
+## 成稿校对
 
-仅在核对原文或查找完整示例时访问。英文原文、中文翻译规则和双语示例来自 DeepSeek Harness，其余中文链接指向已发布的译文。中文排版和 Markdown 段落规则取自原文，英文标点与间距按常用写法和双语示例归纳。
+按约定格式核对最终内容与版式。更新既有文档时，校对差异及受影响的导航、链接、路径、命令和配套译文。
 
-| 主题 | 原文与译文 |
-|---|---|
-| 文字取舍 | [中文](https://github.com/Czerror/ai-memory-template/blob/b8512c41f692f7f7b5adfb8e1b63a395e5bd7c4f/06_Assets/skills/ask-me/references/dsh-writing/prose-standard.zh.md) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-prose-standard/SKILL.md) |
-| 写作正反例 | [中文](https://github.com/Czerror/ai-memory-template/blob/b8512c41f692f7f7b5adfb8e1b63a395e5bd7c4f/06_Assets/skills/ask-me/references/dsh-writing/prose-examples.zh.md) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-prose-standard/references/examples.md) |
-| 技术文档写作 | [中文](https://github.com/Czerror/ai-memory-template/blob/b8512c41f692f7f7b5adfb8e1b63a395e5bd7c4f/06_Assets/skills/ask-me/references/dsh-writing/doc-writing.zh.md) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-doc-writing/SKILL.md) |
-| 句式与强调 | [中文](https://github.com/Czerror/ai-memory-template/blob/b8512c41f692f7f7b5adfb8e1b63a395e5bd7c4f/06_Assets/skills/ask-me/references/dsh-writing/page-style.zh.md) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-doc-writing/references/style.md) |
-| 文档结构与审查 | [中文](https://github.com/Czerror/ai-memory-template/blob/b8512c41f692f7f7b5adfb8e1b63a395e5bd7c4f/06_Assets/skills/ask-me/references/dsh-writing/docs-standard.zh.md) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/docs/AGENTS.md) |
-| 翻译与中文排版 | [中文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/docs/i18n/translation-rules.zh.md) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/docs/i18n/translation-rules.md) |
-| 双语字段示例 | [中文](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/docs/cordis-tutorial/03-services.zh.md#L39-L40) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/docs/cordis-tutorial/03-services.md#L39-L40) |
-| 清理过程叙述 | [中文](https://github.com/Czerror/ai-memory-template/blob/b8512c41f692f7f7b5adfb8e1b63a395e5bd7c4f/06_Assets/skills/ask-me/references/dsh-writing/trim-leakage.zh.md) · [英文](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-trim-cot-leakage/SKILL.md) |
+- [文案修改后复核](#文案修改后复核) · [翻译与审校](#翻译与审校)
+- **单独审校**　标明问题位置、依据和修改建议，不改原稿。
 
 [DeepSeek Harness 许可](LICENSE-DeepSeek.txt)

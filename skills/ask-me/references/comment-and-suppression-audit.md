@@ -2,7 +2,7 @@
 
 审查代码注释、变通说明及类型和 Lint 抑制指令。单独审计只读并给出清理建议，获准清理后再改动。
 
-按指定的文件或差异审查，未指定时检查当前分支相对集成分支的完整差异，含工作区改动。
+按约定范围核对文件或差异，包含范围内的未提交改动。
 
 ## 1. 仅允许保留的注释白名单
 
@@ -28,11 +28,11 @@
 2. **核实**　排除越界修改和白名单误删，检查是否遗漏类型或 Lint 抑制指令。核实后仍无依据的注释列为待删项，其中的长篇变通说明还要标出需重构的具体符号。可自动检查的内部约束按第 4 项处理。
 3. **代码修复**　仅清理注释或抑制指令时，涉及代码改动的问题只报告。获准修复后再按以下方式处理。
    - 简单问题直接删除死路径、多余参数或改用正确 API。
-   - 需要重构本项目代码时，按[「根因与异常」和「先减后增」](planning-and-implementation.md#编码规范)在当前范围内以最小改动修复根因。不要用兜底逻辑掩盖症状。
+   - 需要重构本项目代码时，按[「根因与异常」和「先减后增」](coding-standards.md)在当前范围内以最小改动修复根因。不要用兜底逻辑掩盖症状。
 4. **落实约束**　在授权内以成本最低的类型、运行时校验、测试或既有 Lint 落实可自动检查的已核实约束。只删[经验证已覆盖的说明](recurring-errors.md#4-清理冗余指令)，必要理由按白名单保留。无法落实时暂留必要说明并报告缺口。
 
 ## 4. 交付回报
 
 报告涉及的文件数、删除的注释数、经核实的保留项、根因修复和新增检查。说明尚未落实的约束和超出范围的问题。
 
-本地适配版，依据 [pstack `no-comments`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/no-comments/SKILL.md) 与 [`comment-sicko.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/agents/comment-sicko.md) 编写。注释保留条件另参考 DeepSeek Harness 的[文字取舍](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-prose-standard/SKILL.md)与[过程叙述清理](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-trim-cot-leakage/SKILL.md)。[pstack MIT 许可](LICENSE-pstack.txt) · [DeepSeek Harness 许可](LICENSE-DeepSeek.txt)
+[pstack 许可](LICENSE-pstack.txt) · [DeepSeek Harness 许可](LICENSE-DeepSeek.txt)

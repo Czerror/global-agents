@@ -26,4 +26,4 @@ codex debug prompt-input | python -B -X utf8 "$SkillDir\scripts\skill-budget.py"
 
 两个入口都按每行含 LF 的 UTF-8 字节数除以 4 向上取整，再汇总。只计清单行，不计章节文字、正文、运行时工具输出或缓存。报告口径、条目数、可见描述数、别名成本、估算总量和主要贡献项。仅用户给定预算时传 `--budget N`，`remaining` 为负表示超出。模型实测用量需另行取得。
 
-源自 [skill-cleaner 的预算估算](https://github.com/steipete/agent-scripts/tree/ee5f52261134b24267290a093c390674bc7c03ff/skills/skill-cleaner) · [MIT 许可](../scripts/LICENSE)
+[Peter Steinberger 许可](../scripts/LICENSE)
