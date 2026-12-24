@@ -1,8 +1,8 @@
 ---
 name: ask-me
-description: 用于需求分析、调研与配图、软件工程、审查与交付、写作、翻译与审校、项目交接、代理指令与技能的维护和评测。
+description: 用于需求分析、调研与配图、软件工程、审查与交付（含 Git 提交、远程推送、PR 创建与合入、发版）、写作（含提交信息、PR 标题与正文、发布说明的拟写与格式核对）、翻译与审校、项目交接及代理指令与技能的维护和评测。
 metadata:
-  short-description: "调查研究与配图、需求与设计、前端验收、代码开发与交付、写作、翻译与审校、代理指令和技能的优化与评测"
+  short-description: "综合工作流"
 ---
 
 # Ask Me
@@ -32,10 +32,10 @@ metadata:
 
 在宿主允许的范围内，仓库流程依次遵循用户要求、当前分支 `AGENTS.md` 及项目约定、宿主默认值。技能预设只补充未规定的做法。
 
-- [工作区隔离](references/planning-and-implementation.md#工作区隔离) · [按工单逐项实施](references/planning-and-implementation.md#按工单逐项实施) · [实施与验证](references/planning-and-implementation.md#实施与验证) · [提交改动](references/planning-and-implementation.md#提交改动)
+- [工作区隔离](references/planning-and-implementation.md#工作区隔离) · [按工单逐项实施](references/planning-and-implementation.md#按工单逐项实施) · [实施与验证](references/planning-and-implementation.md#实施与验证) · [Git 提交与提交信息格式](references/planning-and-implementation.md#提交改动)
 - 限定[本地交付](references/review-and-delivery.md#31-本地交付)或无需远端操作时不访问远端仓库。非 Git 目录跳过 Git 流程，修改已有文件前备份原件到任务临时目录。
 - [远程交付](references/review-and-delivery.md#32-远程交付)按约定止于推送、交审或合入，合入后[收尾](references/review-and-delivery.md#4-合入后收尾)。
-- [PR 文案](references/pr-writing.md)
+- [PR 标题与正文格式](references/pr-writing.md)
 - [发版、重试与核验](references/release.md)
 
 ## 审查

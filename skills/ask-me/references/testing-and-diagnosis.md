@@ -34,7 +34,8 @@
 用户要求追溯变更来源，或判断阻塞是否由本次改动引入时，按需执行以下检查。单独溯源保持只读，跳过开工、封板和 PR 操作。
 
 - 从入口沿实际调用链查到行为变化点，核对校验、防护和相邻测试。先比较基线与当前表现，区分本次引入、仅触发旧缺陷和基线已存在。
-- 用 `git log -S`、`git log -G` 或 `git blame` 在相关路径内找候选。用 `git -C "$Repo" --no-replace-objects cat-file -p <提交>` 只提取提交头的 `parent` 行。逐个对照相关父提交，运行 `git -C "$Repo" --no-replace-objects diff --no-ext-diff --no-textconv <父提交> <提交> -- <路径>`。遇到重命名追查旧路径。
+- 用 `git log -S`、`git log -G` 或 `git blame` 在相关路径内找候选。已知正常与异常版本且能稳定复现时，可在允许切换版本的隔离工作树中用 `git bisect` 缩小范围。
+- 用 `git -C "$Repo" --no-replace-objects cat-file -p <提交>` 只提取提交头的 `parent` 行。逐个对照相关父提交，运行 `git -C "$Repo" --no-replace-objects diff --no-ext-diff --no-textconv <父提交> <提交> -- <路径>`。遇到重命名追查旧路径。
 - 只有差异或同一复现输入证实行为从该提交开始，才判定其为引入点。浅历史边界、最后改行记录和提交标题只提供线索。父对象缺失、证据不足或无法区分多个候选时标为未知，保留已证实的缺陷结论。
 - 在原审查轴中附路径、提交与父提交、行为证据及缺口。独立询问直接回答，避免重复评审。
 
