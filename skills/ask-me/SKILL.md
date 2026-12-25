@@ -13,7 +13,7 @@ metadata:
 
 按交付物分别选择专业方法和验收条件，材料主题和辅助工具不改变任务性质。
 
-- **判断**　在授权和验收范围内自主选择实现方式，沿用有效的技术决策。
+- **判断**　沿用有效的技术决策。
 - **核实**　解释行为时核对实现与调用点，续做时按差异或输入指纹定位变化。
 - **范围**　仅要求审查、审计、调查、调研或排查结论时只读，限查直接相关依据。审查说明位置、证据和影响。
 - **分工**　除简单任务和局部小改外，明确写区和验收条件后，优先委派可独立实施或受益于并行、独立审查、上下文隔离的任务。
@@ -47,12 +47,11 @@ metadata:
 
 ├─ [事实调查](references/investigation-and-research.md#事实调查) · [专题调研](references/investigation-and-research.md#专题调研) · [研究配图](references/investigation-and-research.md#研究配图)\
 └─ 科学研究　区分已有证据、待检验的假设和本次结果。\
-　 ├─ [选题与假设](references/scientific-research.md#选题与假设) · [研究设计](references/scientific-research.md#研究设计) · [理论推导](references/scientific-research.md#理论推导)\
-　 ├─ [文献检索](references/academic-literature.md#文献检索) · [引文核验](references/academic-literature.md#引文核验) · [论文精读](references/academic-literature.md#论文精读) · [文献综述与证据综合](references/academic-literature.md#文献综述与证据综合)\
-　 ├─ [实验与抽样设计](references/quantitative-research.md#实验与抽样设计) · [样本量与统计功效](references/quantitative-research.md#样本量与统计功效) · [统计推断](references/quantitative-research.md#统计推断) · [因果推断](references/quantitative-research.md#因果推断) · [敏感性分析](references/quantitative-research.md#敏感性分析)\
-　 ├─ [定性研究](references/qualitative-research.md#定性研究) · [混合研究](references/qualitative-research.md#混合研究) · [史料辨析](references/qualitative-research.md#史料辨析) · [文化语境分析](references/qualitative-research.md#文化语境分析)\
-　 ├─ [计算复现](references/reproduction-and-validation.md#计算复现) · [独立重复研究](references/reproduction-and-validation.md#独立重复研究) · [模型验证](references/reproduction-and-validation.md#模型验证) · [泛化验证](references/reproduction-and-validation.md#泛化验证)\
-　 └─ [成果交付](references/scientific-research.md#成果交付) · [科研项目申报](references/scientific-research.md#科研项目申报)
+　 ├─ [选题、设计、推导与申报](references/scientific-research.md)\
+　 ├─ [文献检索、核验与综述](references/academic-literature.md)\
+　 ├─ [定量研究与统计推断](references/quantitative-research.md)\
+　 ├─ [定性、混合研究与史料辨析](references/qualitative-research.md)\
+　 └─ [复现与模型验证](references/reproduction-and-validation.md)
 
 ### 设计
 
