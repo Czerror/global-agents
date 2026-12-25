@@ -1,6 +1,6 @@
 ---
 repo: global-agents
-date: 2026-12-25
+date: 2026-12-26
 type: doc
 ---
 
@@ -13,9 +13,9 @@ type: doc
 同一宿主只维护一个全局入口。按目标环境替换参数，仅复制下方代码块正文。`<名称>`、命令中的路径占位符和 `$Repo` 在执行时填写。常见位置有 Codex `~/.codex/AGENTS.md` 或 `$CODEX_HOME/AGENTS.md`、DSH `$DSH_HOME/AGENTS.md`、Antigravity `~/.gemini/config/AGENTS.md`、Gemini CLI `~/.gemini/GEMINI.md` 和 Claude Code `~/.claude/CLAUDE.md`。
 
 - **逐项询问路径**　先确认全局指令文件，再按表中顺序询问缺少的适用路径。每次只问一项，说明用途和类型，有候选值时一并给出，等用户答复后再继续。
-- **清理环境**　部署时运行 `pwsh --version`。缺少 PowerShell 7+ 且用户尚未表态时，[询问是否下载安装](../DEPLOY-PROMPT.md#选择清理环境)，获明确同意后才执行。
+- **清理环境**　Windows 部署时运行 `pwsh --version`。缺少 PowerShell 7+ 且用户尚未表态时，[询问是否下载安装](../DEPLOY-PROMPT.md#选择清理环境)，获明确同意后才执行。Linux 和 macOS 核对 Bash 或 Zsh。
 - **按环境裁剪**　沿用已有工具和项目约定，移除未配置的共享技能库、工具手册和代理引用。[moli](https://github.com/lexmount/moli) 为可选工具，不自动安装。
-- **配套技能**　按实际安装情况保留技能调用要求。无论是否安装技能，均保留完整的删除硬护栏和临时工作树命令。
+- **配套技能**　按实际安装情况保留技能调用要求。始终保留完整的删除硬护栏、未安装 `shell-commands` 时的单项清理方法和临时工作树命令。
 - **单处维护**　项目专属约定、构建命令和仓库结构写入项目的 `AGENTS.md`，可参考[项目模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/项目AGENTS.md)。
 - **可选知识库**　未接入时，从「目录」移除知识库路径，删去「知识库」「记录」两项及其子项。将「交接」中的模板链接改为“四段短交接（已完成项及证据、相关文件、未完成项及下一步、阻塞项）”，保留其余要求。
 
@@ -26,7 +26,7 @@ type: doc
 | `<代理地址>` | 按本机配置填写代理地址，无需代理时移除该条 |
 | `<代码仓库目录>` | 长期维护的代码仓库根目录 |
 | `<本地项目目录>` | 长期保留的本地项目与资料目录 |
-| `<任务临时根>` | 必填。各任务独占目录的父目录，须为专用目录。Windows 版 `shell-commands` 的[只读核验脚本](../DEPLOY-PROMPT.md#固定-windows-任务临时根)使用同一路径 |
+| `<任务临时根>` | 必填。各任务独占目录的父目录，使用专用目录的真实绝对路径，排除文件系统根目录和链接。 |
 | `<知识库根>` | 分层记忆知识库根目录（应位于业务代码仓库工作树之外，链接中使用正斜杠 `/`） |
 
 ## 可复制正文
@@ -97,30 +97,31 @@ type: doc
 - 删除或覆盖既有资产前核实归属、引用、版本和可恢复性，发现依赖冲突时提出替代方案。
 - 禁止静默覆盖或不可逆删除在用指令、配置、凭据、受保护分支和用户资料（含未跟踪文件）。
 
-1. 逐项核实目标和授权。文件和目录须核实真实绝对路径，`<任务临时根>` 外须用户本次明确授权。
+1. 逐项核实目标和授权。文件和目录须核实真实绝对路径和停写状态，`<任务临时根>` 外须用户本次明确授权。禁止整删临时根及其上级目录。
 2. 目标为当前或上级目录时立即停止，只说明原因，禁止执行或建议绕过、重试。
-3. 确认目录已停写、全部内容获准删除且无保留项后整删，禁止沿链接删除其目标。
-4. 每个目标的核对、删除、复查分开调用，确认已删再处理下一项。每次只准直接、独立执行一条删除命令。
-5. 核验不全、删除前目标有变、操作失败或被拒即停，保留现场并报告，禁止绕过或重试。
+3. 整删目录前确认全部内容获准删除且无保留项。禁止沿链接或跨挂载点递归清理。待删文件的全部硬链接入口都须在本批范围内。
+4. 核验与删除使用同一 Shell。禁止通过通用环境变量传递或拼接删除目标，禁止用多层管道包装删除命令或嵌套调用 Shell 执行删除。每批先统一核验，每次调用只执行一条规定的删除命令。
+5. 核验不全、目标有变、操作失败、被拒或结果不明即停，保留现场并报告，禁止绕过或重试。
 
 #### 文件与目录
 
-- **环境**　先查 `pwsh` 版本。7.0 及以上使用 PowerShell，版本过低或不可用时使用 Git Bash。核对、删除和复查使用同一 Shell。
-- **路径**　从根逐级核实原路径，目标（含工作树）及其上级目录不得为符号链接或其他重解析点。授权不明先问。
-- **整删**　逐项核实内容及归属。硬链接按文件处理。目录内的重解析点只允许符号链接和指向盘符绝对路径的目录联接（Junction），仅移除入口。
-- **核验**　脚本仅用于合并同一目标的只读检查，汇总结果和异常。删除后核对退出码和实际状态。
-- **PowerShell**　用 `$PSVersionTable.PSVersion` 确认当前进程版本。逐级用 `Get-Item -LiteralPath '<绝对路径>' -Force -ErrorAction Stop` 检查 `Attributes` 和 `LinkType`，再用 `Resolve-Path -LiteralPath` 核实真实路径和范围。整删时用 `Get-ChildItem -LiteralPath '<目录绝对路径>' -Force -ErrorAction Stop` 逐层核查，不跟随链接。目录联接另查 `Target`。
-- **Git Bash**　路径以 `/` 开头，用 `pwd -P` 核实当前目录。Windows 下须核实原路径及待删内容中的重解析点类型，可用 `fsutil.exe reparsepoint query` 读取入口信息。沿原路径逐级用 `find -P '<待查绝对路径>' -maxdepth 0 -type l -print` 查链接。确认各级无重定向且每次 `find` 均成功、无输出后，单独用 `realpath -e -- '<目标绝对路径>'` 核实真实路径和范围。
+已安装 `shell-commands` 时，按技能规定核验、执行和复查。仅在未安装该技能时使用以下单项方法。
 
-文件和普通目录只准使用下表写法。单引号内原样写入一个已核实的绝对路径，末尾不加分隔符。
+对每个目标分开调用核验、删除和复查命令。核对退出码和实际状态，确认已删再处理下一项。直接填写单个已核实的真实绝对路径，末尾不加分隔符。
 
-| 对象 | PowerShell | Git Bash |
-|---|---|---|
-| 文件 | `Remove-Item -LiteralPath '<绝对路径>'` | `command unlink '<绝对路径>'` |
-| 空目录 | `Remove-Item -LiteralPath '<绝对路径>'` | `command rmdir -- '<绝对路径>'` |
-| 非空目录 | `Remove-Item -LiteralPath '<绝对路径>' -Recurse` | `rm -r -- '<绝对路径>'` |
+- **路径**　从根逐级核实路径，目标和上级目录不得为符号链接或其他重解析点。授权不明先问。
+- **Windows**　先查 `pwsh` 版本。7.0 及以上使用 PowerShell，版本过低或不可用时使用 Git Bash。
+- **PowerShell**　用 `$PSVersionTable.PSVersion` 确认当前进程版本。逐级用 `Get-Item -LiteralPath '<绝对路径>' -Force -ErrorAction Stop` 检查属性和链接类型，再用 `Resolve-Path -LiteralPath` 核实路径和范围。整删时用 `Get-ChildItem -LiteralPath '<目录绝对路径>' -Force -ErrorAction Stop` 逐层核查，不跟随链接。内部符号链接和 `Target` 指向盘符绝对路径的目录联接（Junction）仅移除入口，其他重解析点即停。用 `fsutil hardlink list '<文件路径>'` 核实硬链接入口。
+- **Git Bash**　路径以 `/` 开头，用 `pwd -P` 核实当前目录。逐级用 `find -P '<绝对路径>' -maxdepth 0 -type l -print` 查链接，整删前用 `find -P '<目录>' -type l -print -quit` 查内部链接。各次检查均成功且无输出后用 `realpath -e -- '<绝对路径>'` 核实路径和范围。另查 Windows 重解析点，发现即停。
+- **Linux / macOS**　用 Bash 或 Zsh。先查挂载表，目标或整树范围内有挂载点即停。`find -P` 枚举时不跟随链接，发现链接即停。常规文件按设备号和 inode 分组，不同待删目录项数须等于硬链接数。需要改权限、标志或提权才能删除时整批停止。清理目录树时从深到浅逐项处理。
 
-PowerShell 仅可为只读项在命令末尾追加 `-Force`，且须确认不会改变授权范围外的文件属性。
+| 对象 | Windows 上的 PowerShell 7+ | Windows Git Bash | Linux / macOS |
+|---|---|---|---|
+| 文件 | `Remove-Item -LiteralPath '<绝对路径>' -ErrorAction Stop` | `command unlink '<绝对路径>'` | `command unlink '<绝对路径>'` |
+| 空目录 | `Remove-Item -LiteralPath '<绝对路径>' -ErrorAction Stop` | `command rmdir -- '<绝对路径>'` | `command rmdir '<绝对路径>'` |
+| 非空目录 | `Remove-Item -LiteralPath '<绝对路径>' -Recurse -ErrorAction Stop` | `rm -r -- '<绝对路径>'` | 逐项清空后按空目录处理 |
+
+仅 PowerShell 处理只读项时可追加 `-Force`，且须确认不会改变授权范围外的文件属性。
 
 ## 验收与停止
 
@@ -134,7 +135,7 @@ PowerShell 仅可为只读项在命令末尾追加 `-Force`，且须确认不会
   1. 结束本次启动且无需保留的进程并确认退出。
   2. 清理本次临时材料，保留交付物、指定留存项及所需目录、`<任务临时根>` 和共享缓存。
 - **清理**
-  - 仅移除本次创建且无未提交或未跟踪文件的临时工作树。`$Repo` 指向待移除目录外的主工作树。仅用 `git -C "$Repo" -c core.longpaths=true worktree remove "<绝对路径>"` 移除。禁止 `--force` 和批量 `prune`。复查原目录和 `git -C "$Repo" worktree list --porcelain`，核实目录与登记均已移除。
+  - 仅移除本次创建且无未提交或未跟踪文件的临时工作树。逐级核对真实绝对路径，目标及其上级目录不得含符号链接或其他重解析点。`$Repo` 指向待移除目录外的主工作树。Windows 用 `git -C "$Repo" -c core.longpaths=true worktree remove "<绝对路径>"`，Linux / macOS 用 `git -C "$Repo" worktree remove "<绝对路径>"`。禁止 `--force` 和批量 `prune`。复查原目录和 `git -C "$Repo" worktree list --porcelain`，核实目录与登记均已移除。
   - 仅清理本次创建、已合入且无新增提交的本地和远端任务分支，保留长期、备份及状态不明的分支。
 
 ## 表达与记录

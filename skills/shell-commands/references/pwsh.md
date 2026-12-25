@@ -2,19 +2,9 @@
 
 ## 命令与临时目录
 
-独立调用示例要求项目已声明 `test`，`$Repo` 和已创建的 `$Task` 均为绝对路径。
-
-```powershell
-$ErrorActionPreference = 'Stop'
-$env:TEMP = $env:TMP = $Task
-pnpm --dir "$Repo" test
-$testExit = $LASTEXITCODE
-exit $testExit
-```
-
-- 按[输入与输出](../SKILL.md#输入与输出)保留原生退出码，交互会话不退出宿主。
-- cmdlet 用 `-ErrorAction Stop`，固定删除命令除外。勿误读上次的 `$LASTEXITCODE`。用 .NET 启动的[子进程](test-harness.md)退出后读 `ExitCode`。
-- 大文件用 `Get-Content -TotalCount` 或 `-Tail` 限行。参数数组、splatting、嵌套引号见[通用调用规范](https://github.com/Misaka-Mikoto-Tech/agent-skills/blob/deebffbeb949b12676124249b78e136e0db3fec2/skills/powershell-safe-invocation/SKILL.md)。
+- [仓库测试](../SKILL.md#命令与路径)用 `$env:TEMP = $env:TMP = $Task`。`$Task` 填已建任务目录的绝对路径。
+- [原生程序退出码](../SKILL.md#输入与输出)取 `$LASTEXITCODE`，交互会话不退出宿主。cmdlet 用 `-ErrorAction Stop`。通过 .NET 启动的[子进程](test-harness.md)退出后读 `ExitCode`。
+- 参数数组、splatting、嵌套引号见[通用调用规范](https://github.com/Misaka-Mikoto-Tech/agent-skills/blob/deebffbeb949b12676124249b78e136e0db3fec2/skills/powershell-safe-invocation/SKILL.md)。
 
 ## 只读核对端口
 
@@ -31,16 +21,8 @@ foreach ($listener in $listeners) {
 
 ## 删除前核对
 
-- 用 `$PSVersionTable.PSVersion` 确认当前进程符合[版本要求](cleanup.md#逐项核对与复查)，按[删除命令](cleanup.md#删除命令)执行。
-- 逐级用 `Get-Item -LiteralPath '<绝对路径>' -Force -ErrorAction Stop` 检查 `Attributes` 和 `LinkType`，再用 `Resolve-Path -LiteralPath` 核实真实路径和范围。整删时用 `Get-ChildItem -LiteralPath '<目录绝对路径>' -Force -ErrorAction Stop` 逐层核查，不跟随链接。目录联接另查 `Target`。
-- 无 Git 管理项的任务目录可用 [Test-TaskCleanup.ps1](../scripts/Test-TaskCleanup.ps1) 合并核验。`-TaskDirectory` 指定临时根下本次独占的一级目录，`-LiteralPath` 指定核验目标（默认任务目录），`-Keep` 列出保留项。使用反斜杠分隔的盘符绝对路径。另核归属、授权和停写。
+在实际执行进程检查 `$PSVersionTable.PSVersion.Major`，低于 7 或无法确认时禁用 PowerShell 删除。
 
-## 常见解析问题
+单项逐级用 `Get-Item -LiteralPath '<绝对路径>' -Force -ErrorAction Stop` 检查属性和链接类型，再用 `Resolve-Path -LiteralPath` 核实路径。
 
-| 现象 | 处理 |
-|---|---|
-| 中文输出乱码 | 确认是 UTF-8 后用 `rg -n -m 40 "^" -- "$file"` 或 Node 按 UTF-8 读取并核对原文。先查终端编码，保留源文件。 |
-| `An empty pipe element is not allowed` | 变量接收 `foreach` 结果再格式化，或改用 `ForEach-Object` |
-| `Read-Host` 后调用 `Trim()` 报空值，或 `switch` 的 `break` 未退出外层循环 | 见[菜单输入与退出](interactive-script.md#输入与退出) |
-| 嵌套引号拆散参数 | 用参数数组或逐项填 `ProcessStartInfo.ArgumentList`，长文本用 here-string |
-| `\t`、`\n` 未转义 | PowerShell 用反引号转义，路径中的反斜杠按字面保留 |
+[核验与执行](cleanup.md#核验与执行) · [删除命令](cleanup.md#删除命令) · [散件批量清理](cleanup.md#散件批量清理)

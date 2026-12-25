@@ -4,26 +4,7 @@
 
 ## 输入与退出
 
-无人值守菜单须有明确的退出条件。重定向的输入读完后可能立即遇到 EOF。下例约定空输入即退出，因此与 EOF 一并处理。
-
-```powershell
-$ErrorActionPreference = 'Stop'
-$quit = $false
-while (-not $quit) {
-    Show-Menu
-    $key = "$(Read-Host '  请选择')".Trim()
-    switch ($key) {
-        '1' { Start-Thing }
-        '0' { $quit = $true }
-        ''  { $quit = $true }
-        default { Start-Sleep -Seconds 1 }
-    }
-}
-```
-
-- `switch` 中的 `break` 只退出当前 `switch`，退出外层 `while` 可用示例中的标志位或带标签的 `break`。
-- `Read-Host` 遇到 EOF 可能返回 `$null`。用字符串插值后再调用 `Trim()`。若空输入和 EOF 行为不同，须在转换前区分。
-- 刷新前确认输出是否指向交互式终端。重定向时避免调用依赖控制台的 `Clear-Host`，保留状态变化供核对。
+无人值守菜单明确退出条件和 EOF 行为。需区分空行与 EOF 时，先判断 `Read-Host` 是否返回 `$null`，再转字符串。重定向时跳过 `Clear-Host`，保留状态输出。
 
 ## 后台服务
 
