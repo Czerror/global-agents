@@ -25,19 +25,23 @@ metadata:
 
 ### 需求与规划
 
-├─ 目标、范围不明或须用户取舍 → 先[澄清需求](references/requirements-and-decisions.md#需求澄清)\
-│　└─ 目标尚未明确，且需跨会话理清相互依赖的决策 → [跨会话决策地图](references/requirements-and-decisions.md#跨会话决策地图)\
+大型改造在授权范围内按以下顺序推进，单项任务按需选用。
+
+├─ [澄清需求](references/requirements-and-decisions.md#需求澄清)\
+│　└─ 目标未明且需跨会话理清相互依赖的决策 → [决策地图](references/requirements-and-decisions.md#跨会话决策地图)\
 │　　 └─ 可单独表述的待决问题 → [决策工单](references/requirements-and-decisions.md#决策工单)\
-├─ 需写明预期行为和验收条件 → [编写规格](references/specification-and-tickets.md#编写规格)\
-└─ 需分解实施任务 → [拆分工单](references/specification-and-tickets.md#拆分工单)\
-　 └─ 接口变更会同时破坏大量调用方且无法按行为独立交付 → [大范围接口迁移的工单拆分](references/specification-and-tickets.md#大范围接口迁移的工单拆分)
+├─ 复用或[编写规格](references/specification-and-tickets.md#编写规格)\
+├─ 按规格[拆分工单](references/specification-and-tickets.md#拆分工单)\
+│　└─ [大范围接口迁移](references/specification-and-tickets.md#大范围接口迁移的工单拆分)\
+├─ [登记工单](references/issue-tracker.md#工单登记)，核对[父子与阻塞关系](references/issue-tracker.md#父子关系与阻塞关系)\
+└─ 按依赖[实施工单](references/issue-tracker.md#工单实施)，逐票验收，按约定[结案](references/issue-tracker.md#结案)
 
 ### 工单管理
 
 ├─ [读取与查找](references/issue-tracker.md#读取与查找) · [工单登记](references/issue-tracker.md#工单登记) · [模板选用](references/specification-and-tickets.md#规格与工单)\
 ├─ [分类与状态](references/issue-tracker.md#分类与状态) · [父子关系与阻塞关系](references/issue-tracker.md#父子关系与阻塞关系)\
 ├─ [选取与认领](references/issue-tracker.md#选取与认领) · [工单实施](references/issue-tracker.md#工单实施) · [结案](references/issue-tracker.md#结案)\
-├─ [决策变更的角色回复](references/issue-tracker.md#决策变更的角色回复)\
+├─ [角色回复](references/issue-tracker.md#角色回复)\
 └─ [本地 Markdown](references/issue-tracker.md#本地-markdown) · [GitHub Issues](references/issue-tracker.md#github-issues)
 
 ### 调查与研究
@@ -118,9 +122,9 @@ metadata:
 用户或项目有明确审查要求时按约定执行。复用仍有效的等效审查结果。未指定审查方式时，按交付物和[工程改动规模](#工程改动规模)审查本次改动。
 
 ├─ 轻量代码改动 → 主线程核对差异、取值和实际行为。\
-├─ 常规及大型代码改动 → 两名未参与实现的审查员按[两轴分工](references/review-standards.md#两轴分工)各审一轴，完成一次[双轴独立审查](references/review-standards.md#双轴独立审查)。\
+├─ 常规及大型代码改动 → 执行[双轴独立审查](references/review-standards.md#双轴独立审查)。\
 └─ 文档 → 只做[成稿校对](references/writing.md#成稿校对)。
 
 ### 收尾
 
-[交付收尾](references/workspace.md#交付收尾) · [记录与交接](references/workspace.md#记录与交接)
+按约定完成[交付收尾](references/workspace.md#交付收尾)。需记录或交接时，按[记录与交接](references/workspace.md#记录与交接)办理。
