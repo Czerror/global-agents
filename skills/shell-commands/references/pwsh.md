@@ -9,15 +9,17 @@
 ## 只读核对端口
 
 ```powershell
-$listeners = Get-NetTCPConnection -LocalPort $Port -State Listen
+$listeners = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction Stop
 foreach ($listener in $listeners) {
     $ownerId = $listener.OwningProcess
-    Get-CimInstance Win32_Process -Filter "ProcessId=$ownerId" |
-        Select-Object ProcessId, ParentProcessId, Name, CreationDate
+    Get-CimInstance Win32_Process -Filter "ProcessId=$ownerId" -ErrorAction Stop |
+        Select-Object ProcessId, ParentProcessId, Name, CreationDate -ErrorAction Stop
 }
 ```
 
-逐项核对启动记录以防 PID 复用。CIM `CreationDate` 已是 `DateTime` 时直接比较。区分无监听、权限不足和查询失败。
+逐项核对启动记录以防 PID 复用。CIM `CreationDate` 已是 `DateTime` 时直接比较。
+
+`Get-NetTCPConnection` 报 `CmdletizationQuery_NotFound` 时，表示没有匹配的监听项。权限不足或其他查询失败时，监听状态仍未确认。
 
 ## 删除前核对
 
