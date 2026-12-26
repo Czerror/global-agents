@@ -32,5 +32,5 @@
 
 ## 记录与交接
 
-- 已接入知识库且应记日记时，按库规范追加，保留旧条目，已有正文只附链接。使用 `ai-memory-template` 时，按 `05_Templates/记忆条目.md` 追加到 `01_Daily/<项目>/<YYYYMMDD>/daily.md`。
-- 需要书面交接时，沿用同一份文档，更新已完成项及证据、相关文件、未完成项及下一步、阻塞项。
+- 已接入知识库且应记日记时，按库规范追加，保留旧条目，已有正文只附链接。使用 `ai-memory-template` 时，按[记忆条目模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/记忆条目.md)追加到 `01_Daily/<项目>/<YYYYMMDD>/daily.md`。
+- 需要交接时，按全局指令和[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)维护同一份交接文档。

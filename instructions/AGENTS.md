@@ -10,14 +10,14 @@ type: doc
 
 本模板约定授权、执行、验收和交付方式。全局指令可单独部署。使用本仓任一技能须先配置本模板。知识库可选。
 
-同一宿主只维护一个全局入口。按目标环境替换参数，仅复制下方代码块正文。`<名称>`、命令中的路径占位符和 `$Repo` 在执行时填写。常见位置有 Codex `~/.codex/AGENTS.md` 或 `$CODEX_HOME/AGENTS.md`、DSH `$DSH_HOME/AGENTS.md`、Antigravity `~/.gemini/config/AGENTS.md`、Gemini CLI `~/.gemini/GEMINI.md` 和 Claude Code `~/.claude/CLAUDE.md`。
+同一宿主只维护一个全局入口。按目标环境替换参数，仅复制下方代码块正文。`<名称>`、`<任务名>`、命令中的路径占位符和 `$Repo` 在执行时填写。常见位置有 Codex `~/.codex/AGENTS.md` 或 `$CODEX_HOME/AGENTS.md`、DSH `$DSH_HOME/AGENTS.md`、Antigravity `~/.gemini/config/AGENTS.md`、Gemini CLI `~/.gemini/GEMINI.md` 和 Claude Code `~/.claude/CLAUDE.md`。
 
 - **逐项询问路径**　先确认全局指令文件，再按表中顺序询问缺少的适用路径。每次只问一项，说明用途和类型，有候选值时一并给出，等用户答复后再继续。
 - **清理环境**　Windows 部署时运行 `pwsh --version`。缺少 PowerShell 7+ 且用户尚未表态时，[询问是否下载安装](../DEPLOY-PROMPT.md#选择清理环境)，获明确同意后才执行。Linux 和 macOS 核对 Bash 或 Zsh。
 - **按环境裁剪**　沿用已有工具和项目约定，移除未配置的共享技能库、工具手册和代理引用。[moli](https://github.com/lexmount/moli) 为可选工具，不自动安装。
 - **配套技能**　按实际安装情况保留技能调用要求。始终保留完整的删除硬护栏、未安装 `shell-commands` 时的单项清理方法和临时工作树命令。
 - **单处维护**　项目专属约定、构建命令和仓库结构写入项目的 `AGENTS.md`，可参考[项目模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/项目AGENTS.md)。
-- **可选知识库**　未接入时，从「目录」移除知识库路径，删去「知识库」「记录」两项及其子项。将「交接」中的模板链接改为“四段短交接（已完成项及证据、相关文件、未完成项及下一步、阻塞项）”，保留其余要求。
+- **可选知识库**　未接入时，从「目录」移除知识库路径，删去「知识库」「记录」两项及其子项。保留交接和收尾要求，[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)可直接从公开仓库读取。
 
 | 参数 | 填写依据 |
 | --- | --- |
@@ -152,9 +152,10 @@ type: doc
 - **命令回报**　只报告失败命令，限首个错误的必要片段。
 - **留存**　仅按用户或项目明确要求另存报告或保留过程材料。
 - **交接**　仅在用户要求、上下文将压缩或需跨会话续做时交接。
-  - 只读任务在回复中交接。
-  - 可写任务默认在任务目录维护同一份[四段短交接](<知识库根>/05_Templates/README.md#交接与计划)，任务整体完成后清理。
-  - 续做前核对现状。
+  1. 按[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)编写。
+  2. 在任务临时目录维护同一份 `<任务名>-handoff.md`。
+  3. 续做前核对现状。
+  4. 任务整体完成后清理交接文件。
 - **知识库**
   - 读写知识库或恢复任务前读[库规范](<知识库根>/SCHEMA.md)。
   - 先搜用户原话关键词，未命中说“我没检索到”，不推断不存在。
