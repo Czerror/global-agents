@@ -43,7 +43,7 @@ Windows 用 `pwsh --version` 检查版本。缺少 PowerShell 7+ 时，可按[�
 2. **所选技能**　确认宿主已配置本仓全局指令后，将 `skills/` 下选定的完整目录复制到技能根目录。以 `ask-me` 为例，入口应为 `<技能根目录>/ask-me/SKILL.md`。保留参考页、脚本、元数据和许可。按实际安装结果补齐调用要求，未安装的技能沿用项目约定。
 3. **知识库接入**　[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)可直接使用。未接入知识库时，按模板的「可选知识库」说明裁剪，保留交接和收尾。接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，并核对该库的 `SCHEMA.md`。建库时可参考[公开库规范](https://github.com/Czerror/ai-memory-template/blob/main/SCHEMA.md)。
 
-任务临时根只在全局指令中配置。升级旧版时，核对已有指令中的删除方法，避免旧的逐项限制覆盖新版技能的批量清理流程。保留用户自行收紧的限制。
+任务临时根只在全局指令中配置。升级时，按 `shell-commands` 的安装情况核对逐项删除与硬链接核验规则，保留用户自行收紧的限制。
 
 从旧版 `dev-workflow` 迁移时，技能目录和全局指令中的调用名同步改为 `ask-me`。
 

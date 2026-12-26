@@ -25,6 +25,7 @@ metadata:
 - Windows 非删除操作优先用 Git Bash 或 DSH UCRT64。Windows 原生命令、.NET API 和交互脚本用 [PowerShell](references/pwsh.md)。
 - 用任务专属变量名，避免与 Shell 自动变量或通用环境变量重名。在 Windows 上使用 PowerShell 时，只读访问家目录用 `$env:USERPROFILE`。
 - 从任务目录运行项目脚本用 `pnpm --dir "$Repo" <script>`，`$Repo` 填仓库绝对路径。
+- 临时工作树需避免与 pnpm 存储目录共享硬链接时，首次安装依赖用 `pnpm --dir "$Repo" install --config.package-import-method=copy`。
 - 测试仓库或执行会生成临时文件的仓库命令时，在同次调用中将临时目录指向已建任务目录 `$Task`。Linux / macOS 设 `TMPDIR`，Windows 设 `TEMP`、`TMP`。从 Git Bash 或 DSH UCRT64 启动 Windows 程序时，先用 `TaskWin=$(cd -- "${Task:?}" && pwd -W)` 取绝对路径，成功后再执行 `export TEMP="$TaskWin" TMP="$TaskWin"`。
 
 ## 输入与输出
