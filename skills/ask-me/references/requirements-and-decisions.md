@@ -65,7 +65,7 @@ Status: <状态码>
 # <子工单标题>
 
 Type: <类型码>
-Status: <状态码>
+Status: <状态码，未认领时省略本行>
 Parent: [<地图标题>](<地图链接>)
 Blocked by: <前置工单编号或无>
 

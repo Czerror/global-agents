@@ -2,7 +2,7 @@
 
 ## 目录与查库
 
-选址先核对用户指定路径和目录用途，续做时从原任务目录定位已有交接或计划。
+选址先核对用户指定路径和目录用途，续做时从原任务目录定位已有计划。
 
 已接入知识库时遵循库规范。使用 `ai-memory-template` 时，从 `04_Projects/<项目>/index.md` 查项目资料，查历史记录须指定 `01_Daily/<项目>/`。
 
@@ -30,7 +30,6 @@
 
 按约定终点核对交付物和验收证据。清理前确认交付物及其必要依赖仍可取用，按授权保留复核材料。
 
-## 记录与交接
+## 项目日记
 
-- 已接入知识库且应记日记时，按库规范追加，保留旧条目，已有正文只附链接。使用 `ai-memory-template` 时，按[记忆条目模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/记忆条目.md)追加到 `01_Daily/<项目>/<YYYYMMDD>/daily.md`。
-- 需要交接时，按全局指令和[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)维护同一份交接文档。
+已接入知识库且应记日记时，按库规范追加，保留旧条目，已有正文只附链接。使用 `ai-memory-template` 时，按[记忆条目模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/记忆条目.md)追加到 `01_Daily/<项目>/<YYYYMMDD>/daily.md`。
