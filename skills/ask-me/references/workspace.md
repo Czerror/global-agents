@@ -30,6 +30,8 @@
 
 按约定终点核对交付物和验收证据。清理前确认交付物及其必要依赖仍可取用，按授权保留复核材料。
 
+涉及 Git 清理时，按[工作树与分支清理](#工作树与分支清理)执行。
+
 ## 项目日记
 
 已接入知识库且应记日记时，按库规范追加，保留旧条目，已有正文只附链接。使用 `ai-memory-template` 时，按[记忆条目模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/记忆条目.md)追加到 `01_Daily/<项目>/<YYYYMMDD>/daily.md`。

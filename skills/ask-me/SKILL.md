@@ -33,7 +33,7 @@ metadata:
 ├─ 复用或[编写规格](references/specification-and-tickets.md#编写规格)\
 ├─ 按规格[拆分工单](references/specification-and-tickets.md#拆分工单)\
 │　└─ [大范围接口迁移](references/specification-and-tickets.md#大范围接口迁移的工单拆分)\
-├─ [登记工单](references/issue-tracker.md#工单登记)，核对[父子与阻塞关系](references/issue-tracker.md#父子关系与阻塞关系)\
+├─ [登记实施子票](references/issue-tracker.md#工单登记)，核对[父子与阻塞关系](references/issue-tracker.md#父子关系与阻塞关系)\
 └─ 按依赖[实施工单](references/issue-tracker.md#工单实施)，逐票验收，按约定[结案](references/issue-tracker.md#结案)
 
 ### 工单管理
@@ -47,7 +47,9 @@ metadata:
 ### 调查与研究
 
 - 仅要求研究方案时，交付设计、依据和预期结果，不启动实验。
+- 在科研设计与分析中区分[验证性与探索性研究](references/scientific-research.md#验证性与探索性研究)。
 - 实验或数据分析时保持原始数据不变，记录数据来源、处理方法、关键参数及适用的对照条件，报告结果的不确定性与局限。
+- 交付科研成果前，[核对结论及其依据](references/scientific-research.md#成果交付)。
 
 ├─ [事实调查](references/investigation-and-research.md#事实调查) · [专题调研](references/investigation-and-research.md#专题调研) · [研究配图](references/investigation-and-research.md#研究配图)\
 └─ 科学研究　区分已有证据、待检验的假设和本次结果。\
@@ -77,7 +79,7 @@ metadata:
 ### 文档、写作与翻译
 
 ├─ [写作与改稿](references/writing.md#写作与改稿) · [技术文档编审](references/writing.md#技术文档编审) · [文案修改后复核](references/writing.md#文案修改后复核)\
-├─ [提交信息](references/git.md#提交信息) · [PR 标题与正文](references/pr-writing.md)\
+├─ [提交信息](references/git.md#提交信息) · [PR 标题与正文](references/pr-writing.md) · [发布说明与变更日志](references/writing.md#发布说明与变更日志)\
 ├─ [翻译与审校](references/writing.md#翻译与审校) · [中英文排版](references/writing.md#中英文排版)\
 └─ [文案与提示词审校](references/writing.md#文案与提示词审校) · [精简与语义核对](references/writing.md#精简与语义核对)
 
@@ -99,9 +101,11 @@ metadata:
 
 ### 代理指令与技能
 
+修改技能时，遵守[修改与同步](references/skill-retrospective.md#修改与同步)的要求。
+
 ├─ [指令静态审计](references/instruction-audit.md#静态审计) · [指令精简](references/instruction-audit.md#指令精简) · [重复错误根治](references/recurring-errors.md)\
 ├─ [会话复盘](references/skill-retrospective.md#会话复盘) · [技能触发诊断](references/skill-retrospective.md#技能触发诊断) · [技能清单开销估算](references/skill-catalog-budget.md)\
-└─ [调优提案](references/skill-retrospective.md#调优提案) · [调优实施](references/skill-retrospective.md#调优实施) · [修改与同步](references/skill-retrospective.md#修改与同步) · [消融盲测](references/blind-ablation.md)
+└─ [调优提案](references/skill-retrospective.md#调优提案) · [调优实施](references/skill-retrospective.md#调优实施) · [消融盲测](references/blind-ablation.md)
 
 ## 验收与交付
 
