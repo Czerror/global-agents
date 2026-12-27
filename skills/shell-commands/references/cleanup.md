@@ -17,7 +17,7 @@
   - 只移除本批入口，不改写共享文件的内容、属性或权限。
 
   其他情况须确认全部入口均在本批范围内。已确认只有一个入口的文件无需列举。存在批外入口或核验不全时整批停止。
-- **属性分组**　按平台识别受保护项，与普通项统一核验。PowerShell 散件先批删普通组，成功后再按绝对路径逐项处理受保护组。
+- **属性分组**　按平台区分普通项与受保护项，整批统一核验。
 
 **执行前提**
 
@@ -30,11 +30,13 @@
 
 ### Windows
 
-先核对 [PowerShell 实际版本](pwsh.md#删除前核对)。仅限 7 及以上版本，不可用时才选 CMD 或 Git Bash。
+在实际执行进程中核对 `$PSVersionTable.PSVersion.Major`。版本低于 7 或无法确认时，禁用 PowerShell 删除。仅当 PowerShell 7+ 不可用时，才选 CMD 或 Git Bash。
 
 单独删除重解析点时，仅移除目录符号链接或指向盘符绝对路径的 Junction 入口。整删时也可移除内部文件符号链接的入口。其他重解析点即停。
 
 #### PowerShell
+
+单项删除前，逐级用 `Get-Item -LiteralPath '<绝对路径>' -Force -ErrorAction Stop` 检查属性和链接类型，再用 `Resolve-Path -LiteralPath` 核实路径。
 
 隐藏、系统或只读文件归入受保护组。使用 `-Force` 前须排除对批外共享文件的属性变更。
 
@@ -44,7 +46,7 @@
 
 ##### 整目录核验
 
-整删前确认全部内容可清理且无保留项。需要核实硬链接入口时，用 `fsutil hardlink list '<文件路径>'`。仅在目录或内容有受保护属性时才可追加 `-Force`。
+整删前确认全部内容可清理且无保留项。需要核实硬链接入口时，用 `fsutil hardlink list '<文件路径>'`。目录或内容有受保护属性时，方可加 `-Force`。
 
 ##### 散件批量清理
 
@@ -80,7 +82,7 @@ $normal | Remove-Item -ErrorAction Stop
 
 #### Git Bash
 
-Git Bash / MSYS2 用 `pwd -P` 确认当前位置。逐级执行 `find -P '<路径>' -maxdepth 0 -type l -print -quit`，再用 `realpath -e -- '<路径>'` 核实范围。整删前执行 `find -P '<目录>' -type l -print -quit`。查链接的命令均须成功且无输出。另查 Windows 重解析点，发现即停。
+Git Bash / MSYS2 用 `pwd -P` 确认当前位置。逐级执行 `find -P '<路径>' -maxdepth 0 -type l -print -quit`，再用 `realpath -e -- '<路径>'` 核实范围。整删前执行 `find -P '<目录>' -type l -print -quit`。每次 `find` 均须成功且无输出。另查 Windows 重解析点，发现即停。
 
 - 普通文件　`command unlink '<路径>'`
 - 空目录　`command rmdir -- '<路径>'`
