@@ -25,7 +25,7 @@
 请阅读 https://raw.githubusercontent.com/Czerror/global-agents/main/DEPLOY-PROMPT.md，为当前宿主配置本仓全局指令并安装 ask-me，完成后验证。已有本仓全局指令时复用原入口，保留本地定制。
 ```
 
-代理沿用已知路径，其余必要路径逐项询问。两种部署方式都会[检查清理环境](DEPLOY-PROMPT.md#选择清理环境)。Windows 缺少 PowerShell 7+ 时，代理会询问是否下载安装，得到明确同意后才执行。拒绝安装不影响其余部署。
+代理沿用已知路径，其余必要路径逐项询问。两种部署方式都会[检查清理环境](DEPLOY-PROMPT.md#选择清理环境)。Windows 缺少 PowerShell 7+ 且你尚未表态时，代理会询问是否下载安装，得到明确同意后才执行。拒绝安装或安装失败时，代理继续不受影响的部署步骤。
 
 ## 手动部署
 
@@ -35,13 +35,13 @@
 git clone --depth 1 https://github.com/Czerror/global-agents.git
 ```
 
-Windows 用 `pwsh --version` 检查版本。缺少 PowerShell 7+ 时，可按[部署提示词](DEPLOY-PROMPT.md#选择清理环境)补装或使用 Git Bash。安装了 `shell-commands` 还可按技能限定使用 CMD。Linux 和 macOS 使用 Bash 或 Zsh。无适用环境时只暂停相关删除。
+Windows 用 `pwsh --version` 检查版本。缺少 PowerShell 7+ 时，可按[部署提示词](DEPLOY-PROMPT.md#选择清理环境)补装，或使用 Git Bash 清理。安装了 `shell-commands` 还可按技能限定使用 CMD 清理。Linux 和 macOS 使用 Bash 或 Zsh。无适用清理环境时只暂停相关删除。
 
 按所选范围核对实际加载位置。更新已有配置前先备份，逐项合并差异，保留原有定制。
 
 1. **全局指令**　同一宿主只维护一个全局入口。按[模板说明](instructions/AGENTS.md#使用)填写参数并按环境裁剪。新建时只复制「可复制正文」，已有入口时在原处合并，已部署本仓模板则核对后复用。项目专属规则留在项目中。
 2. **所选技能**　确认宿主已配置本仓全局指令后，将 `skills/` 下选定的完整目录复制到技能根目录。以 `ask-me` 为例，入口应为 `<技能根目录>/ask-me/SKILL.md`。保留参考页、脚本、元数据和许可。按实际安装结果补齐调用要求，未安装的技能沿用项目约定。
-3. **知识库接入**　[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)可直接使用。未接入知识库时，按模板的「可选知识库」说明裁剪，保留交接和收尾。接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，并核对该库的 `SCHEMA.md`。建库时可参考[公开库规范](https://github.com/Czerror/ai-memory-template/blob/main/SCHEMA.md)。
+3. **知识库接入**　保留交接和收尾要求，交接默认引用公开的[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)。未接入知识库时，按模板的「可选知识库」说明裁剪。接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，核对并遵循该库 `SCHEMA.md` 的明确约定。建库时可参考[公开库规范](https://github.com/Czerror/ai-memory-template/blob/main/SCHEMA.md)。
 
 任务临时根只在全局指令中配置。升级时，按 `shell-commands` 的安装情况核对逐项删除与硬链接核验规则，保留用户自行收紧的限制。
 
@@ -50,15 +50,17 @@ Windows 用 `pwsh --version` 检查版本。缺少 PowerShell 7+ 时，可按[�
 ## 验证部署
 
 - **指令**　回读目标入口，核对本仓模板的适用规则、授权边界和删除硬护栏，确认调用要求与已安装技能一致。部署参数均已替换，交接模板和适用的本地链接可打开，原有定制仍在。保留执行任务时填写的占位符。
-- **技能**　逐项对照源目录核查文件和相对路径，确认入口的 `name` 与目录名一致。安装了 `ask-me` 时，在本仓库根目录运行以下命令。将引号中的路径替换为实际安装目录，指向含 `SKILL.md` 的那一级。
+- **所选技能**　对照源目录核实文件清单，逐文件比对相对路径和内容，单独核实本地定制。确认 `SKILL.md` 的 `name` 与目录名一致，本地引用可打开。
+
+本次选择 `ask-me` 时，使用 Python 3.9+ 在本仓库根目录运行以下命令。将引号中的路径替换为含 `SKILL.md` 的实际安装目录。缺少适用解释器时，报告逐文件核对结果并注明未自检。
 
 ```sh
 python -B -X utf8 skills/ask-me/scripts/selfcheck.py --root "<技能根目录>/ask-me"
 ```
 
-看到 `[SELFCHECK] PASS` 且退出码为 `0`，表示元数据、编码和本地引用等检查通过。原样复制时可在命令末尾加 `--sync-check skills/ask-me` 与源目录逐文件比对。本地定制须单独核对。
+看到 `[SELFCHECK] PASS` 且退出码为 `0`，表示元数据、编码和本地引用等检查通过。原样复制时可在命令末尾加 `--sync-check skills/ask-me`，一并完成文件清单和内容比对。
 
-**另开一个宿主会话**，核实全局指令的加载来源。已安装技能时，核对技能清单，按名称调用并读取一份参考页。若仍显示旧内容，先检查实际加载路径和同名副本。
+**另开一个宿主会话**，核实全局指令的加载来源。若选择了技能，核对清单，按名称调用所选技能并读取一份参考页。若仍显示旧内容，先检查实际加载路径和同名副本。
 
 [技能目录审计](skills/ask-me/references/skill-catalog-budget.md)的静态清单模式另需 Python 3.12+ 和 PyYAML。[菜单验证](skills/shell-commands/references/test-harness.md)需要 PowerShell 7+。以上工具按需使用。
 
