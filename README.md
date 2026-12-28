@@ -13,7 +13,7 @@
 
 | 技能 | 适用场景 |
 |---|---|
-| [ask-me](skills/ask-me/SKILL.md) | 按[方法选择树](skills/ask-me/SKILL.md#方法选择树)选用需求与规划、工单管理、调查与科研、设计与开发、分级审查、交付与 [Git 清理](skills/ask-me/references/workspace.md#工作树与分支清理)、写作与翻译、代理维护与评测方法。 |
+| [ask-me](skills/ask-me/SKILL.md) | 按[方法选择树](skills/ask-me/SKILL.md#方法选择树)选用规划、工单、调研、设计、开发、审查、[Git 清理](skills/ask-me/references/workspace.md#工作树与分支清理)、写作与技能维护等方法。可独立选用[大型改造](skills/ask-me/references/engineering-planning.md#大型改造流程)和[工单交付](skills/ask-me/references/engineering-planning.md#工单交付流程)流程。 |
 | [shell-commands](skills/shell-commands/SKILL.md) | 执行 Shell 命令、隔离测试环境、跟踪后台作业、控制输出、[跨平台清理文件与目录](skills/shell-commands/references/cleanup.md#核验与执行)及验证 PowerShell 交互脚本。 |
 | [subagent-delegation](skills/subagent-delegation/SKILL.md) | 在 Codex、DSH 和 Antigravity 中分配子任务、划分写入范围、交接和验收。 |
 

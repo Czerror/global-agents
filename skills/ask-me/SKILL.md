@@ -1,8 +1,8 @@
 ---
 name: ask-me
-description: 用于需求分析与澄清、决策地图、规格编写、工单拆分与管理（含 GitHub Issues 和本地 Markdown）、事实调查、专题调研、研究配图、科研（选题与研究设计、文献检索与综述、引文核验、论文精读、理论推导、实验与统计推断、定性与混合研究、复现与模型验证、项目申报）、领域建模、模块与接口设计、原型验证、本地编程、测试与诊断、性能测量、代码审查与交付、Git 操作（分支、提交、同步、推送）、GitHub 远程协作（PR 创建与合入）、发版、文档与文案写作、翻译审校（含提交信息、PR 标题与正文、发布说明的拟写与格式核对）及代理指令与技能的维护和评测。
+description: 用于复杂任务中的需求分析与澄清、决策地图、规格编写、工单拆分与管理（含 GitHub Issues 和本地 Markdown）、事实调查、专题调研、研究配图、科研（选题与研究设计、文献检索与综述、引文核验、论文精读、理论推导、实验与统计推断、定性与混合研究、复现与模型验证、项目申报）、领域建模、模块与接口设计、原型验证、本地编程、测试与诊断、性能测量、代码审查与交付、Git 操作（分支、提交、同步、推送）、GitHub 远程协作（PR 创建与合入）、发版、文档与文案写作、翻译审校（含提交信息、PR 标题与正文、发布说明的拟写与格式核对）及代理指令与技能的维护和评测。
 metadata:
-  short-description: "综合工作流"
+  short-description: "专业方法与可选流程"
 ---
 
 # Ask Me
@@ -11,48 +11,49 @@ metadata:
 
 ## 任务判断
 
-按交付物分别选择专业方法和验收条件，材料主题和辅助工具不改变任务性质。
+主线程遵循用户和项目约定的流程，未约定的部分在开工前自行安排。按交付目标和实际影响确定验收条件。材料主题和辅助工具不改变任务性质。
 
-- **判断**　沿用有效的技术决策。
-- **核实**　解释行为时核对实现与调用点，续做时按差异或输入指纹定位变化。
 - **范围**　仅要求审查、审计、调查、调研或排查结论时只读，限查直接相关依据。审查说明位置、证据和影响。
+- **决策**　沿用有效的技术决策。主线程依据需求和证据确定技术方案、测试范围、工单粒度和依赖。
+- **核实**　依据实现和调用点解释行为。续做时依据差异或输入指纹定位变化。
 - **分工**　除简单任务和局部小改外，明确写区和验收条件后，优先委派可独立实施或受益于并行、独立审查、上下文隔离的任务。
 - 委派与写区移交按 `subagent-delegation`，Shell 执行和文件清理按 `shell-commands`。缺少对应技能时，遵循全局指令和项目约定。
 
 ## 方法选择树
 
-按需选择分支，方法可独立使用或组合。选读小节时，页首和上级章节的共同约束仍适用。
+按当前职责和交付物选用方法，可单独使用或组合。选读小节时，页首和上级章节的共同约束仍适用。
 
 ### 需求与规划
 
-大型改造在授权范围内按以下顺序推进，单项任务按需选用。
-
+├─ [大型改造流程](references/engineering-planning.md#大型改造流程)\
 ├─ [澄清需求](references/requirements-and-decisions.md#需求澄清)\
 │　└─ 目标未明且需跨会话理清相互依赖的决策 → [决策地图](references/requirements-and-decisions.md#跨会话决策地图)\
 │　　 └─ 可单独表述的待决问题 → [决策工单](references/requirements-and-decisions.md#决策工单)\
-├─ 复用或[编写规格](references/specification-and-tickets.md#编写规格)\
-├─ 按规格[拆分工单](references/specification-and-tickets.md#拆分工单)\
-│　└─ [大范围接口迁移](references/specification-and-tickets.md#大范围接口迁移的工单拆分)\
-├─ [登记实施子票](references/issue-tracker.md#工单登记)，核对[父子与阻塞关系](references/issue-tracker.md#父子关系与阻塞关系)\
-└─ 按依赖[实施工单](references/issue-tracker.md#工单实施)，逐票验收，按约定[结案](references/issue-tracker.md#结案)
+├─ [编写规格](references/specification-and-tickets.md#编写规格)\
+└─ [拆分工单](references/specification-and-tickets.md#拆分工单) · [大范围接口迁移](references/specification-and-tickets.md#大范围接口迁移的工单拆分)
+
+### 工程改动规模
+
+[分级条件与验收重点](references/engineering-planning.md#工程改动规模)
 
 ### 工单管理
 
-├─ [读取与查找](references/issue-tracker.md#读取与查找) · [工单登记](references/issue-tracker.md#工单登记) · [模板选用](references/specification-and-tickets.md#规格与工单)\
+├─ [工单交付流程](references/engineering-planning.md#工单交付流程)\
+├─ [读取与查找](references/issue-tracker.md#读取与查找) · [工单标题](references/issue-tracker.md#工单标题) · [模板选用](references/specification-and-tickets.md#规格与工单) · [工单登记](references/issue-tracker.md#工单登记)\
 ├─ [分类与状态](references/issue-tracker.md#分类与状态) · [父子关系与阻塞关系](references/issue-tracker.md#父子关系与阻塞关系)\
-├─ [选取与认领](references/issue-tracker.md#选取与认领) · [工单实施](references/issue-tracker.md#工单实施) · [结案](references/issue-tracker.md#结案)\
+├─ [选取与认领](references/issue-tracker.md#选取与认领) · [工单实施](references/issue-tracker.md#工单实施) · [工单验收](references/issue-tracker.md#工单验收) · [结案](references/issue-tracker.md#结案)\
 ├─ [角色回复](references/issue-tracker.md#角色回复)\
 └─ [本地 Markdown](references/issue-tracker.md#本地-markdown) · [GitHub Issues](references/issue-tracker.md#github-issues)
 
 ### 调查与研究
 
 - 仅要求研究方案时，交付设计、依据和预期结果，不启动实验。
-- 在科研设计与分析中区分[验证性与探索性研究](references/scientific-research.md#验证性与探索性研究)。
+- 科研中区分已有证据、待检验的假设和本次结果。设计与分析时区分[验证性与探索性研究](references/scientific-research.md#验证性与探索性研究)。
 - 实验或数据分析时保持原始数据不变，记录数据来源、处理方法、关键参数及适用的对照条件，报告结果的不确定性与局限。
 - 交付科研成果前，[核对结论及其依据](references/scientific-research.md#成果交付)。
 
 ├─ [事实调查](references/investigation-and-research.md#事实调查) · [专题调研](references/investigation-and-research.md#专题调研) · [研究配图](references/investigation-and-research.md#研究配图)\
-└─ 科学研究　区分已有证据、待检验的假设和本次结果。\
+└─ 科学研究\
 　 ├─ [选题、设计、推导与申报](references/scientific-research.md)\
 　 ├─ [文献检索、核验与综述](references/academic-literature.md)\
 　 ├─ [定量研究与统计推断](references/quantitative-research.md)\
@@ -71,7 +72,7 @@ metadata:
 ├─ [TypeScript 类型建模、断言与边界解析](references/typescript-best-practices.md)\
 ├─ [代码可发现性](references/code-discoverability.md)\
 ├─ [注释及类型、Lint 抑制指令审查与清理](references/comment-and-suppression-audit.md)\
-├─ [缺陷诊断](references/testing-and-diagnosis.md#缺陷诊断) · [缺陷与回归溯源](references/testing-and-diagnosis.md#缺陷与回归溯源)\
+├─ [缺陷诊断](references/testing-and-diagnosis.md#缺陷诊断) · [缺陷与回归溯源](references/testing-and-diagnosis.md#缺陷与回归溯源) · [缺陷回归](references/testing-and-diagnosis.md#缺陷回归)\
 ├─ [性能诊断、比较与选型、热路径验收](references/benchmark-checklist.md)\
 ├─ [测试驱动开发](references/testing-and-diagnosis.md#测试驱动开发) · [行为验证](references/testing-and-diagnosis.md#行为验证) · [验证失败](references/testing-and-diagnosis.md#验证失败) · [封板验收](references/testing-and-diagnosis.md#封板验收)\
 └─ [审查标准](references/review-standards.md) · [问题判定](references/review-standards.md#问题判定) · [影响半径分析](references/blast-radius.md) · [编写与验证审查规则](references/review-standards.md#编写与验证审查规则)
@@ -83,15 +84,19 @@ metadata:
 ├─ [翻译与审校](references/writing.md#翻译与审校) · [中英文排版](references/writing.md#中英文排版)\
 └─ [文案与提示词审校](references/writing.md#文案与提示词审校) · [精简与语义核对](references/writing.md#精简与语义核对)
 
+### 交付前审查
+
+[单独审查](references/review-standards.md#通用审查原则) · [双轴独立审查](references/review-standards.md#双轴独立审查) · [审查裁决](references/review-standards.md#审查裁决) · [文档成稿校对](references/writing.md#成稿校对)
+
 ### 工作区与版本管理
 
 - 保留用户改动，包括有意删除。不启停现役服务。
 - 限定本地交付或无需远端操作时，不访问远端仓库。
-- 非 Git 目录修改已有文件前，将原件备份到任务临时目录。
+- 在非 Git 目录修改已有文件前，将原件备份到任务临时目录。
+- 非 Git 项目以改动前的文件为基线，按约定核对源码、构建产物或部署结果，确认交付版本与已验证版本一致。
 - Git 禁用 `reset --hard` 和 `clean`。
 
 ├─ [目录与查库](references/workspace.md#目录与查库)\
-├─ 非 Git 项目 → 以改动前的文件为基线，按约定核对源码、构建产物或部署结果，确认交付版本与已验证版本一致。\
 ├─ Git\
 │　├─ [工作区隔离](references/git.md#工作区隔离) · [分支与同步](references/git.md#分支与同步) · [撤销改动](references/git.md#撤销改动)\
 │　├─ [差异核对](references/git.md#差异核对) · [Git 提交](references/git.md#提交改动) · [本地交付](references/git.md#本地交付)\
@@ -109,29 +114,8 @@ metadata:
 
 ## 验收与交付
 
-主线程依据需求和证据决定技术方案、测试范围、工单粒度和依赖，负责整合与最终验收。对已整合且停止变更的候选版本执行最终验证。
-
-### 工程改动规模
-
-按工程改动的实质和项目要求分级。
-
-- 达到项目规模复核阈值时，先查风险与依赖。
-- 交付前按最终差异和实际影响复核分级。分级变化时，补齐相应的验收与交付要求。
-
-| 规模 | 适用条件 | 验收重点 |
-|---|---|---|
-| 轻量 | 仅按用户指定改法调整局部参数、名单、模板或文案，逻辑、权限和公开契约不变 | 核对差异、取值和实际行为 |
-| 常规 | 普通功能、缺陷修复、局部重构或未达大型条件的迁移与批量替换 | 核对受影响的行为和接口 |
-| 大型 | 项目规定为大型，或涉及跨模块设计、跨模块契约、公开接口、权限或数据读写约定的变更 | 依据规格核对各项改动及整合后的行为 |
-
-### 交付前审查
-
-用户或项目有明确审查要求时按约定执行。复用仍有效的等效审查结果。未指定审查方式时，按交付物和[工程改动规模](#工程改动规模)审查本次改动。
-
-├─ 轻量代码改动 → 主线程核对差异、取值和实际行为。\
-├─ 常规及大型代码改动 → 执行[双轴独立审查](references/review-standards.md#双轴独立审查)。\
-└─ 文档 → 只做[成稿校对](references/writing.md#成稿校对)。
+主线程负责成果整合、审查裁决和最终验收。复用对最终成果仍有效的证据和审查结论。完成约定的验证与审查，其余只补齐判定结果所缺的证据。
 
 ### 收尾
 
-按约定完成[交付收尾](references/workspace.md#交付收尾)。已接入知识库且符合记录条件时追加[项目日记](references/workspace.md#项目日记)。
+清理工作区或留存复核材料时，按[交付收尾](references/workspace.md#交付收尾)处理。已接入知识库且符合记录条件时追加[项目日记](references/workspace.md#项目日记)。
