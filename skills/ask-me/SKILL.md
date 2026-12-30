@@ -52,7 +52,7 @@ metadata:
 - 实验或数据分析时保持原始数据不变，记录数据来源、处理方法、关键参数及适用的对照条件，报告结果的不确定性与局限。
 - 交付科研成果前，[核对结论及其依据](references/scientific-research.md#成果交付)。
 
-├─ [事实调查](references/investigation-and-research.md#事实调查) · [专题调研](references/investigation-and-research.md#专题调研) · [研究配图](references/investigation-and-research.md#研究配图)\
+├─ [事实调查](references/investigation-and-research.md#事实调查) · [设计缘由](references/testing-and-diagnosis.md#设计缘由) · [专题调研](references/investigation-and-research.md#专题调研) · [研究配图](references/investigation-and-research.md#研究配图)\
 └─ 科学研究\
 　 ├─ [选题、设计、推导与申报](references/scientific-research.md)\
 　 ├─ [文献检索、核验与综述](references/academic-literature.md)\
@@ -74,7 +74,7 @@ metadata:
 ├─ [注释及类型、Lint 抑制指令审查与清理](references/comment-and-suppression-audit.md)\
 ├─ [缺陷诊断](references/testing-and-diagnosis.md#缺陷诊断) · [缺陷与回归溯源](references/testing-and-diagnosis.md#缺陷与回归溯源) · [缺陷回归](references/testing-and-diagnosis.md#缺陷回归)\
 ├─ [性能诊断、比较与选型、热路径验收](references/benchmark-checklist.md)\
-├─ [测试驱动开发](references/testing-and-diagnosis.md#测试驱动开发) · [行为验证](references/testing-and-diagnosis.md#行为验证) · [验证失败](references/testing-and-diagnosis.md#验证失败) · [封板验收](references/testing-and-diagnosis.md#封板验收)\
+├─ [测试驱动开发](references/testing-and-diagnosis.md#测试驱动开发) · [行为验证](references/testing-and-diagnosis.md#行为验证) · [封板验收](references/testing-and-diagnosis.md#封板验收)\
 └─ [审查标准](references/review-standards.md) · [问题判定](references/review-standards.md#问题判定) · [影响半径分析](references/blast-radius.md) · [编写与验证审查规则](references/review-standards.md#编写与验证审查规则)
 
 ### 文档、写作与翻译
@@ -92,17 +92,16 @@ metadata:
 
 - 保留用户改动，包括有意删除。不启停现役服务。
 - 限定本地交付或无需远端操作时，不访问远端仓库。
-- 在非 Git 目录修改已有文件前，将原件备份到任务临时目录。
-- 非 Git 项目以改动前的文件为基线，按约定核对源码、构建产物或部署结果，确认交付版本与已验证版本一致。
+- 非 Git 项目以改动前的文件为基线。
 - Git 禁用 `reset --hard` 和 `clean`。
+- **发版**　遵循项目发布约定，标签指向约定提交。未规定版本规则时，按 SemVer 递增。
 
 ├─ [目录与查库](references/workspace.md#目录与查库)\
 ├─ Git\
 │　├─ [工作区隔离](references/git.md#工作区隔离) · [分支与同步](references/git.md#分支与同步) · [撤销改动](references/git.md#撤销改动)\
 │　├─ [差异核对](references/git.md#差异核对) · [Git 提交](references/git.md#提交改动) · [本地交付](references/git.md#本地交付)\
 │　└─ [推送分支](references/git.md#推送) · [分支合入](references/git.md#合入) · [主目录同步](references/git.md#主目录同步) · [工作树与分支清理](references/workspace.md#工作树与分支清理)\
-├─ GitHub PR → [创建或更新 PR](references/github.md#创建或更新-pr) · [PR 审查意见](references/github.md#pr-审查意见) · [合入 PR](references/github.md#合入-pr)\
-└─ 发版 → [版本与变更日志](references/release.md#版本与变更日志) · [发布准备](references/release.md#发布准备) · [发布标签](references/release.md#发布标签) · [发布核验](references/release.md#发布核验) · [发布重试](references/release.md#发布重试)
+└─ GitHub PR → [创建或更新 PR](references/github.md#创建或更新-pr) · [PR 审查意见](references/github.md#pr-审查意见) · [合入 PR](references/github.md#合入-pr)
 
 ### 代理指令与技能
 

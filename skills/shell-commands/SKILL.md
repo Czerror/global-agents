@@ -23,7 +23,7 @@ metadata:
 ## 输入与输出
 
 - 原生程序退出后立即保存退出码，独立调用解析后原样返回。DSH 在 Shell 内保存后再提取摘要交给 PTC。
-- 结合退出码和输出核实结果，区分空结果与执行失败。必要时复查目标状态。
+- 依据退出码和输出判定执行结果，区分空结果与执行失败，注明未验证项。
 - 输出量大时优先提取摘要或限制返回范围，截断后只补缺失信息。
 - 需保留完整非敏感输出时，重定向到任务目录再解析。
 - **测试与构建**　优先使用终端已有输出。退出码、统计和必要报错足以验收时停止读取，证据不足时只补缺失的统计、首错和必要上下文。
@@ -39,12 +39,14 @@ Windows 下通过 Shell 创建目录时，先读 [PowerShell 7+ 固定模板](re
 
 ### 清理与删除
 
-先按[共同要求](references/cleanup.md#核验与执行)核验，再按平台、Shell 和目标选择并执行规定命令。
+遵循全局删除硬护栏。路径末尾不加分隔符，仅对可整体删除的实体目录递归。
 
-├─ [Windows](references/cleanup.md#windows) → 首选 [PowerShell 7+](references/cleanup.md#powershell)\
-│　├─ [整目录](references/cleanup.md#整目录核验) · [散件](references/cleanup.md#散件批量清理)\
-│　└─ PowerShell 7+ 不可用 → [CMD](references/cleanup.md#cmd) · [Git Bash / MSYS2](references/cleanup.md#git-bash)\
-└─ Linux / macOS → [Bash / Zsh](references/cleanup.md#linux-与-macos)
+- Windows 使用 PowerShell 7+
+  - 文件或链接入口：`Remove-Item -LiteralPath '<绝对路径>'`
+  - 实体目录：`Remove-Item -LiteralPath '<绝对路径>' -Recurse`
+- Linux / macOS
+  - 文件或链接入口：`unlink '<绝对路径>'`
+  - 实体目录：`rm -r -- '<绝对路径>'`
 
 ### 仓库命令与测试隔离
 
@@ -55,7 +57,7 @@ Windows 下通过 Shell 创建目录时，先读 [PowerShell 7+ 固定模板](re
   - Git Bash 或 DSH UCRT64 启动 Windows 程序前，先用 `TaskWin=$(cd -- "${Task:?}" && pwd -W)` 取绝对路径，成功后再执行 `export TEMP="$TaskWin" TMP="$TaskWin"`。
 - 测试涉及用户配置或持久数据时，使用工具支持的独立配置目录或数据目录。测试 DSH 时将 `DSH_HOME` 指向任务目录下的独立子目录。
 - 产物或锁有争用时串行执行。定向测试核对命中的用例名。
-- Node `--test-name-pattern` 仅列文件名不算命中。使用 `--test-timeout` 后另查进程是否退出。
+- Node `--test-name-pattern` 仅列文件名不算命中。
 
 ### 长命令与超时
 
@@ -68,13 +70,11 @@ Windows 下通过 Shell 创建目录时，先读 [PowerShell 7+ 固定模板](re
   - 仅剩等待时加 `wait: true`，`timeout_ms` 只限本次等待。
   - `running`、`stopping` 均未结束，`completed` 仍查退出码。
 
-- 回执不明时先查状态和产物，涉及服务时另查端口。
-- 中断或缺退出码时只汇总已完成阶段，注明未验证项。
 - 后台任务结束后复查需保留的子进程。
 
 ### 服务与进程
 
-- **启动**　后台服务用独立配置和回环随机端口隐藏启动。使用端口 `0` 时确认未回退到配置值。限时核对实际监听、就绪响应、启动错误和提前退出。
+- **启动**　后台服务用独立配置和回环随机端口隐藏启动。限时确认实际监听地址、端口和服务就绪状态。
 - **归属**　记录句柄或 PID、创建时间和父子关系。核对实际监听进程，Windows 见[监听 PID](references/pwsh.md#只读核对端口)。进程名称、命令行关键词和新增 PID 仅作线索。
 - **收尾**　只结束本次启动且无需保留的进程，优先正常退出。
   - 结束进程树前核实全部后代归属，不明则保留并报告。

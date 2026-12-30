@@ -1,0 +1,16 @@
+- id: sandbox-policy
+  config:
+    mode: !!js process.env.DSH_PERMISSION_MODE
+    workspaceRoot: !!js process.cwd()
+
+- id: approval
+  config:
+    policy: never
+
+- id: permission
+  config:
+    defaultPreset: !!js process.env.DSH_PERMISSION_MODE
+    presets: !!js "({ [process.env.DSH_PERMISSION_MODE]: { sandbox: process.env.DSH_PERMISSION_MODE, approval: 'never' } })"
+
+- id: session-title-llm
+  disabled: true
