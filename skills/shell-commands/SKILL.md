@@ -39,7 +39,7 @@ Windows 下通过 Shell 创建目录时，先读 [PowerShell 7+ 固定模板](re
 
 ### 清理与删除
 
-遵循全局删除硬护栏。路径末尾不加分隔符，仅对可整体删除的实体目录递归。
+路径末尾不加分隔符，仅对可整体删除的实体目录递归。
 
 - Windows 使用 PowerShell 7+
   - 文件或链接入口：`Remove-Item -LiteralPath '<绝对路径>'`
@@ -50,14 +50,14 @@ Windows 下通过 Shell 创建目录时，先读 [PowerShell 7+ 固定模板](re
 
 ### 仓库命令与测试隔离
 
-- 从任务目录运行项目脚本用 `pnpm --dir "$Repo" <script>`，`$Repo` 填仓库绝对路径。
+- 从任务目录运行项目脚本用 `pnpm --dir "$Repo" <script>`，`$Repo` 指向仓库根目录。
 - 临时工作树需避免与 pnpm 存储目录共享硬链接时，首次安装用 `pnpm --dir "$Repo" install --config.package-import-method=copy`。
 - 测试仓库或执行会生成临时文件的仓库命令时，在同次调用中将临时目录指向已建任务目录 `$Task`。
   - Linux / macOS 设 `TMPDIR`，Windows 设 `TEMP`、`TMP`。
   - Git Bash 或 DSH UCRT64 启动 Windows 程序前，先用 `TaskWin=$(cd -- "${Task:?}" && pwd -W)` 取绝对路径，成功后再执行 `export TEMP="$TaskWin" TMP="$TaskWin"`。
 - 测试涉及用户配置或持久数据时，使用工具支持的独立配置目录或数据目录。测试 DSH 时将 `DSH_HOME` 指向任务目录下的独立子目录。
-- 产物或锁有争用时串行执行。定向测试核对命中的用例名。
-- Node `--test-name-pattern` 仅列文件名不算命中。
+- 产物或锁有争用时串行执行。
+- 定向测试核对命中的用例名。Node `--test-name-pattern` 仅列文件名不算命中。
 
 ### 长命令与超时
 

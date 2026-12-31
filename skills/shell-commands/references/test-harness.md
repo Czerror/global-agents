@@ -14,7 +14,7 @@ $result.StdErr
 exit $result.ExitCode
 ```
 
-每组输入使用独立的无窗口 `pwsh`。核对实际执行分支、取消效果、输出、退出码和状态变化。交互会话直接检查 `$result` 各字段。
+每组输入单独调用脚本，核对实际执行分支、取消效果、输出、退出码和状态变化。交互会话直接检查 `$result` 各字段。
 
 输入输出默认用系统代码页，可分别指定 `-InputCodePage` 和 `-OutputCodePage`。读写均为 UTF-8 时加 `-InputCodePage 65001 -OutputCodePage 65001`。无法编码的输入在启动前报错。
 
