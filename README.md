@@ -41,7 +41,7 @@ git clone --depth 1 https://github.com/Czerror/global-agents.git
 
 1. **全局指令**　同一宿主只维护一个全局入口。按[模板说明](instructions/AGENTS.md#使用)填写参数并按环境裁剪。新建时只复制「可复制正文」，已有入口时在原处合并，已部署本仓模板则核对后复用。项目专属规则留在项目中。
 2. **所选技能**　确认宿主已配置本仓全局指令后，将 `skills/` 下选定的完整目录复制到技能根目录。以 `ask-me` 为例，入口应为 `<技能根目录>/ask-me/SKILL.md`。保留参考页、脚本、元数据和许可。按实际安装结果补齐调用要求，未安装的技能沿用项目约定。
-3. **知识库接入**　保留交接和收尾要求，交接默认引用公开的[任务交接模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/任务交接模板.md)。未接入知识库时，按模板的「可选知识库」说明裁剪。接入已有 [ai-memory-template](https://github.com/Czerror/ai-memory-template) 知识库时填写库根，核对并遵循该库 `SCHEMA.md` 的明确约定。建库时可参考[公开库规范](https://github.com/Czerror/ai-memory-template/blob/main/SCHEMA.md)。
+3. **知识库接入**　接入已有知识库时，填写库根，按该库 `SCHEMA.md` 的「交接与计划」执行。未接入时，按[模板说明](instructions/AGENTS.md#使用)裁剪，保留交接和收尾要求，交接可直接使用[公开库规范](https://github.com/Czerror/ai-memory-template/blob/main/SCHEMA.md#交接与计划)。建库见 [ai-memory-template](https://github.com/Czerror/ai-memory-template)。
 
 任务临时根只在全局指令中配置。保留用户已有的清理限制。
 
@@ -49,7 +49,7 @@ git clone --depth 1 https://github.com/Czerror/global-agents.git
 
 ## 验证部署
 
-- **指令**　回读目标入口，核对本仓模板的适用规则、授权边界和硬护栏，确认调用要求与已安装技能一致。部署参数均已替换，交接模板和适用的本地链接可打开，原有定制仍在。保留执行任务时填写的占位符。
+- **指令**　回读目标入口，核对本仓模板的适用规则、授权边界和硬护栏，确认调用要求与已安装技能一致。部署参数均已替换，交接规则、所选模板和其他适用的本地链接可打开，原有定制仍在。保留执行任务时填写的占位符。
 - **所选技能**　对照源目录核实文件清单，逐文件比对相对路径和内容，单独核实本地定制。确认 `SKILL.md` 的 `name` 与目录名一致，本地引用可打开。
 
 本次选择 `ask-me` 时，使用 Python 3.9+ 运行以下命令。将 `<仓库根目录>` 和 `<技能根目录>` 分别替换为本仓库和目标宿主技能根目录的完整绝对路径。缺少适用解释器时，报告逐文件核对结果并注明未自检。
