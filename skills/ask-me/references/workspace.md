@@ -4,7 +4,7 @@
 
 - **选址与续做**　选址先核对用户指定路径和目录用途。续做时从原任务目录定位已有计划。
 
-已接入知识库时遵循库规范。使用 `ai-memory-template` 时，从 `04_Projects/<项目>/index.md` 查项目资料，查历史记录须指定 `01_Daily/<项目>/`。
+[知识库规范](https://github.com/Czerror/ai-memory-template/blob/main/SCHEMA.md)
 
 ## 工作树与分支清理
 
@@ -30,4 +30,4 @@
 
 ## 项目日记
 
-已接入知识库且应记日记时，按库规范追加，保留旧条目，已有正文只附链接。使用 `ai-memory-template` 时，按[记忆条目模板](https://github.com/Czerror/ai-memory-template/blob/main/05_Templates/记忆条目.md)追加到 `01_Daily/<项目>/<YYYYMMDD>/daily.md`。
+按本地库规范追加，保留旧条目，已有正文只附链接。

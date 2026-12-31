@@ -7,7 +7,7 @@ metadata:
 
 # 本机 Shell 规范
 
-须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。
+[配套全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)
 
 ## 命令与路径
 

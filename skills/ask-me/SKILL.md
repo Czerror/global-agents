@@ -7,7 +7,7 @@ metadata:
 
 # Ask Me
 
-须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。
+[配套全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)
 
 ## 任务判断
 
@@ -17,7 +17,6 @@ metadata:
 - **决策**　沿用有效的技术决策。主线程依据需求和证据确定技术方案、测试范围、工单粒度和依赖。
 - **核实**　依据实现和调用点解释行为。续做时，根据实际变化判断哪些证据仍有效。
 - **分工**　除简单任务和局部小改外，优先委派可独立实施或受益于并行、独立审查、上下文隔离的任务。
-- 委派与写区移交按 `subagent-delegation`，Shell 执行和文件清理按 `shell-commands`。缺少对应技能时，遵循全局指令和项目约定。
 
 ## 方法选择树
 

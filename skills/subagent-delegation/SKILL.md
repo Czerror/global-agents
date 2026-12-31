@@ -7,7 +7,7 @@ metadata:
 
 # 子代理委派
 
-须配套[本仓公开全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)使用。
+[配套全局指令](https://github.com/Czerror/global-agents/blob/main/instructions/AGENTS.md)
 
 默认使用宿主原生子代理。需要由其他客户端执行任务或接续其会话时，使用[跨客户端委派](references/cross-client.md)。
 
