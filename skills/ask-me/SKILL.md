@@ -74,6 +74,7 @@ metadata:
 ├─ [缺陷诊断](references/testing-and-diagnosis.md#缺陷诊断) · [缺陷与回归溯源](references/testing-and-diagnosis.md#缺陷与回归溯源) · [缺陷回归](references/testing-and-diagnosis.md#缺陷回归)\
 ├─ [性能诊断、比较与选型、热路径验收](references/benchmark-checklist.md)\
 ├─ [测试驱动开发](references/testing-and-diagnosis.md#测试驱动开发) · [行为验证](references/testing-and-diagnosis.md#行为验证) · [封板验收](references/testing-and-diagnosis.md#封板验收)\
+├─ [既有设计必要性审查](references/design-necessity.md)\
 └─ [审查标准](references/review-standards.md) · [问题判定](references/review-standards.md#问题判定) · [影响半径分析](references/blast-radius.md) · [编写与验证审查规则](references/review-standards.md#编写与验证审查规则)
 
 ### 文档、写作与翻译
