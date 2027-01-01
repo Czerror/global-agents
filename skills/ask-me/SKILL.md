@@ -61,7 +61,8 @@ metadata:
 
 ### 设计
 
-├─ [领域建模](references/design.md#领域建模) · [模块与接口设计](references/design.md#模块与接口设计) · [架构决策记录](references/design.md#架构决策记录) · [原型验证](references/design.md#原型验证)\
+├─ [领域建模](references/design.md#领域建模) · [模块与接口设计](references/design.md#模块与接口设计) · [原型验证](references/design.md#原型验证)\
+├─ [架构设计与决策](references/architecture.md) · [架构决策记录](references/architecture.md#架构决策记录)\
 └─ [前端设计](references/frontend-design.md#页面与交互) · [分层视差](references/frontend-design.md#分层视差) · [界面验收](references/frontend-design.md#界面验收)
 
 ### 开发、测试与审查
