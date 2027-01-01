@@ -4,7 +4,7 @@
 
 ## 首次派发
 
-- 用 `invoke_subagent` 指定类型 `TypeName` 和区分同级成员的职责名 `Role`。子代理从空白对话开始，`Prompt` 须含完整简报。记录返回的会话 ID（`conversationId`）、职责和工作区。
+- 用 `invoke_subagent` 指定类型 `TypeName` 和区分同级成员的职责名 `Role`。子代理默认从空白对话开始，`Prompt` 须含完整简报。记录返回的会话 ID（`conversationId`）、职责和工作区。
 - **模型**　按 `invoke_subagent` 的选项匹配用户指定的模型。只指定档位也不换模型。没有说明的具体模型或档位选项仅按用户明确指定传入。
   - 用户未指定模型时，宿主对该子代理的默认约定优先于通用规则。无专项约定时，`Model` 用 `inherit`。
   - `browser` 使用默认模型时，传 `flash`，无此选项则省略 `Model`。更换模型前须说明原因并征得用户同意。
